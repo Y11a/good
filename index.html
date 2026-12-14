@@ -1008,6 +1008,194 @@
       color: var(--amber);
     }
 
+    /* Live Leaderboard Table */
+    .lb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lb-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lb-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .lb-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lb-badge.you {
+      background: var(--cyan-bg);
+      border-color: rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+    }
+
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lb-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-deep);
+      max-height: 360px;
+      overflow: auto;
+    }
+
+    .lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lb-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #0d1522;
+      border-bottom: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .lb-table thead th.num,
+    .lb-table tbody td.num {
+      text-align: right;
+    }
+
+    .lb-table tbody tr {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.07);
+      transition: background 0.12s ease;
+    }
+
+    .lb-table tbody tr:last-child { border-bottom: none; }
+    .lb-table tbody tr:hover { background: rgba(27, 40, 60, 0.55); }
+
+    .lb-table tbody tr.is-you {
+      background: rgba(34, 211, 238, 0.11);
+    }
+
+    .lb-table tbody tr.is-you:hover {
+      background: rgba(34, 211, 238, 0.16);
+    }
+
+    .lb-table tbody td {
+      padding: 8px 12px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .lb-rank {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      width: 52px;
+    }
+
+    .lb-rank.r1 { color: #fbbf24; }
+    .lb-rank.r2 { color: #cbd5e1; }
+    .lb-rank.r3 { color: #fb923c; }
+
+    .lb-char {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 150px;
+    }
+
+    .lb-char-emoji { font-size: 1.15rem; line-height: 1; }
+    .lb-char-name { font-weight: 700; color: var(--text); }
+    .lb-char-sub {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      margin-left: 2px;
+    }
+
+    .lb-pts {
+      font-family: var(--mono);
+      font-weight: 800;
+      color: var(--cyan);
+      font-size: 0.88rem;
+    }
+
+    .lb-delta {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ok);
+      margin-left: 5px;
+      font-weight: 700;
+    }
+
+    .lb-titles {
+      font-family: var(--mono);
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    .lb-wl {
+      font-family: var(--mono);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .lb-best {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      display: inline-block;
+    }
+
+    .lb-best.champ {
+      background: var(--amber-bg);
+      color: #fcd34d;
+    }
+
+    .lb-best.top4 {
+      background: var(--ok-bg);
+      color: #6ee7b7;
+    }
+
+    .lb-empty {
+      padding: 26px 14px;
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.82rem;
+    }
+
     /* ============================================================
        COLLAPSIBLE RIGHT SIDE DRAWER (All Tips, Sources & Telemetry)
        ============================================================ */
@@ -1276,6 +1464,9 @@
         <h1>真随机梗王猜拳大赛</h1>
       </div>
       <div class="topbar-right">
+        <button type="button" class="source-chip" id="jumpToLbBtn" title="跳转到实时积分榜">
+          <span>🏆 积分榜</span>
+        </button>
         <button type="button" class="source-chip" id="sourceQuickChip" title="点击打开侧边控制台切换物理随机源">
           <span class="status-dot" id="statusDot"></span>
           <span id="topSourceLabel">CPU 抖动</span>
@@ -1407,6 +1598,37 @@
         <div class="road-grid" id="championRoadList"></div>
       </div>
     </section>
+
+    <!-- Live Persistent Leaderboard -->
+    <section class="arena-panel" id="leaderboardSection" aria-label="梗王积分榜">
+      <div class="lb-head">
+        <div class="lb-title-wrap">
+          <span class="lb-title">🏆 梗王积分榜</span>
+          <span class="lb-badge" id="lbSeasonBadge">已完赛 0 届</span>
+          <span class="lb-badge you hidden" id="lbPlayerBadge">本命排名：-</span>
+        </div>
+        <div class="action-group">
+          <button type="button" class="btn-ghost accent hidden" id="lbLocateBtn">定位本命</button>
+          <button type="button" class="btn-ghost danger" id="lbResetBtn">清空积分</button>
+        </div>
+      </div>
+
+      <div class="lb-controls">
+        <div class="pill-row" id="lbTabs">
+          <button type="button" class="filter-pill active" data-lbtab="all">总积分榜</button>
+          <button type="button" class="filter-pill" data-lbtab="current">本届实时</button>
+          <button type="button" class="filter-pill" data-lbtab="factions">8 大阵营榜</button>
+        </div>
+        <input type="text" class="search-input" id="lbSearch" placeholder="搜索积分榜角色或阵营..." style="max-width:230px; flex:0 1 230px;" />
+      </div>
+
+      <div class="lb-table-wrap" id="lbTableWrap">
+        <table class="lb-table">
+          <thead id="lbHead"></thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <!-- Right-Side Collapsible Console & Documentation Drawer -->
@@ -1464,6 +1686,7 @@
         <div class="doc-box">
           <p><strong>2-bit 拒绝采样：</strong>单次出拳消耗 2 个经冯·诺依曼去偏的物理比特：<code>00→✊</code>、<code>01→✌️</code>、<code>10→🖐️</code>；采到 <code>11</code> 立即丢弃并重采，精确消除模偏置（各占 1/3）。</p>
           <p><strong>7 轮单败赛制：</strong>128 位虚拟角色依次进行 <code>128进64 → 64进32 → 32进16 → 16进8 → 8进4 → 4进2 → 2进1</code> 共 127 场对决；平局立即用新物理比特加赛。</p>
+          <p><strong>积分榜规则：</strong>每轮胜出分别获得 <code>10 / 20 / 35 / 55 / 80 / 120 / 200</code> 积分（单届夺冠共 <code>520</code> 分，亚军 <code>320</code> 分），历届积分自动保存在本地浏览器。</p>
           <p><strong>操作提示：</strong>点击赛程栏任意已结算轮次可回看该轮全部对局；鼠标悬停任意对局卡片可查看末局原始物理比特。</p>
         </div>
       </section>
@@ -1691,6 +1914,11 @@
         mic: "麦克风噪声"
       };
 
+      const LB_STORAGE_KEY = "trng128_meme_leaderboard_v1";
+      const ROUND_POINTS = [10, 20, 35, 55, 80, 120, 200]; // Total 520 pts for champion
+      const AFTER_RANK   = [64, 32, 16,  8,  4,   2,   1];
+      const BEFORE_RANK  = [128, 64, 32, 16, 8,   4,   2];
+
       // ---------- Application State ----------
       const state = {
         source: "jitter",
@@ -1719,7 +1947,15 @@
         throwCounts: [0, 0, 0],
         totalTies: 0,
         longestTieMatch: null,
-        logs: []
+        logs: [],
+
+        // Persistent & current-season leaderboard
+        lbTab: "all", // 'all' | 'current' | 'factions'
+        lbSearch: "",
+        lbResetArmed: false,
+        lbResetTimer: null,
+        leaderboard: { seasons: 0, records: {} },
+        currentSeasonRecords: {}
       };
 
       // Camera CMOS state
@@ -1756,6 +1992,7 @@
         statusDot: document.getElementById("statusDot"),
         drawerStatusDot: document.getElementById("drawerStatusDot"),
         topSourceLabel: document.getElementById("topSourceLabel"),
+        jumpToLbBtn: document.getElementById("jumpToLbBtn"),
         sourceQuickChip: document.getElementById("sourceQuickChip"),
         openDrawerBtn: document.getElementById("openDrawerBtn"),
         closeDrawerBtn: document.getElementById("closeDrawerBtn"),
@@ -1825,7 +2062,18 @@
         championSummary: document.getElementById("championSummary"),
         championRoadTitle: document.getElementById("championRoadTitle"),
         overallChiText: document.getElementById("overallChiText"),
-        championRoadList: document.getElementById("championRoadList")
+        championRoadList: document.getElementById("championRoadList"),
+
+        leaderboardSection: document.getElementById("leaderboardSection"),
+        lbSeasonBadge: document.getElementById("lbSeasonBadge"),
+        lbPlayerBadge: document.getElementById("lbPlayerBadge"),
+        lbLocateBtn: document.getElementById("lbLocateBtn"),
+        lbResetBtn: document.getElementById("lbResetBtn"),
+        lbTabs: document.querySelectorAll("#lbTabs .filter-pill"),
+        lbSearch: document.getElementById("lbSearch"),
+        lbTableWrap: document.getElementById("lbTableWrap"),
+        lbHead: document.getElementById("lbHead"),
+        lbBody: document.getElementById("lbBody")
       };
 
       // ---------- Utility Helpers ----------
@@ -2404,6 +2652,7 @@
         el.startTournamentBtn.disabled = false;
         renderRosterGrid();
         renderScoreboard();
+        renderLeaderboard();
       }
 
       async function handleRandomPickCharacter() {
@@ -2478,6 +2727,7 @@
         state.throwCounts = [0, 0, 0];
         state.totalTies = 0;
         state.longestTieMatch = null;
+        state.currentSeasonRecords = {};
         el.matchSearch.value = "";
 
         el.selectPanel.classList.add("hidden");
@@ -2962,16 +3212,311 @@
             : "";
           pushLog(`${rInfo.name} 结算 · ${roundBits}bit (${session.label}, 丢弃11:${roundRejects}, ${roundTies}平)${pLog}`);
 
+          recordRoundToLeaderboard(roundIdx, matches);
+
           renderScoreboard();
           renderStepper();
           renderPostRoundSpotlight(roundData);
           renderSettlementView(roundIdx);
+          renderLeaderboard();
 
           if (state.championId !== null) renderChampionSummary();
           return true;
         } finally {
           setBusy(false);
         }
+      }
+
+      // ============================================================
+      // LIVE PERSISTENT LEADERBOARD (All-Time / Current / Factions)
+      // ============================================================
+      function ensureLbRecord(map, charId) {
+        if (!map[charId]) {
+          map[charId] = { pts: 0, wins: 0, losses: 0, titles: 0, runnerUps: 0, bestRank: 128 };
+        }
+        return map[charId];
+      }
+
+      function loadLeaderboard() {
+        try {
+          const raw = localStorage.getItem(LB_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.seasons === "number" && parsed.records && typeof parsed.records === "object") {
+            state.leaderboard = {
+              seasons: parsed.seasons,
+              records: parsed.records
+            };
+          }
+        } catch (_) {}
+      }
+
+      function saveLeaderboard() {
+        try {
+          localStorage.setItem(LB_STORAGE_KEY, JSON.stringify(state.leaderboard));
+        } catch (_) {}
+      }
+
+      function recordRoundToLeaderboard(roundIdx, matches) {
+        const ptsGain = ROUND_POINTS[roundIdx];
+        const winRank = AFTER_RANK[roundIdx];
+        const loseRank = BEFORE_RANK[roundIdx];
+
+        for (const m of matches) {
+          // Persistent cumulative leaderboard
+          const wAll = ensureLbRecord(state.leaderboard.records, m.winnerId);
+          wAll.wins += 1;
+          wAll.pts += ptsGain;
+          wAll.bestRank = Math.min(wAll.bestRank, winRank);
+          if (roundIdx === 6) wAll.titles += 1;
+
+          const lAll = ensureLbRecord(state.leaderboard.records, m.loserId);
+          lAll.losses += 1;
+          lAll.bestRank = Math.min(lAll.bestRank, loseRank);
+          if (roundIdx === 6) lAll.runnerUps += 1;
+
+          // Current tournament live standings
+          const wCur = ensureLbRecord(state.currentSeasonRecords, m.winnerId);
+          wCur.wins += 1;
+          wCur.pts += ptsGain;
+          wCur.bestRank = Math.min(wCur.bestRank, winRank);
+          if (roundIdx === 6) wCur.titles += 1;
+
+          const lCur = ensureLbRecord(state.currentSeasonRecords, m.loserId);
+          lCur.losses += 1;
+          lCur.bestRank = Math.min(lCur.bestRank, loseRank);
+          if (roundIdx === 6) lCur.runnerUps += 1;
+        }
+
+        if (roundIdx === 6) {
+          state.leaderboard.seasons += 1;
+        }
+        saveLeaderboard();
+      }
+
+      function formatBestRank(bestRank, hasPlayed) {
+        if (!hasPlayed) return { text: "-", cls: "" };
+        if (bestRank === 1) return { text: "🏆 冠军", cls: "champ" };
+        if (bestRank === 2) return { text: "🥈 亚军", cls: "top4" };
+        if (bestRank <= 4) return { text: `${bestRank} 强`, cls: "top4" };
+        return { text: `${bestRank} 强`, cls: "" };
+      }
+
+      function buildRankedCharacters(sourceRecords) {
+        const rows = CHARACTERS.map(c => {
+          const rec = sourceRecords[c.id] || { pts: 0, wins: 0, losses: 0, titles: 0, runnerUps: 0, bestRank: 128 };
+          const games = rec.wins + rec.losses;
+          const winRate = games > 0 ? (rec.wins / games) * 100 : 0;
+          const curRec = state.currentSeasonRecords[c.id];
+          return {
+            char: c,
+            pts: rec.pts,
+            wins: rec.wins,
+            losses: rec.losses,
+            games,
+            winRate,
+            titles: rec.titles,
+            bestRank: rec.bestRank,
+            curPts: curRec ? curRec.pts : 0
+          };
+        });
+
+        rows.sort((a, b) =>
+          b.pts - a.pts ||
+          b.titles - a.titles ||
+          b.wins - a.wins ||
+          b.winRate - a.winRate ||
+          a.char.id - b.char.id
+        );
+        rows.forEach((r, idx) => (r.rank = idx + 1));
+        return rows;
+      }
+
+      function renderLeaderboard() {
+        el.lbSeasonBadge.textContent = `已完赛 ${state.leaderboard.seasons} 届`;
+
+        const q = state.lbSearch.trim().toLowerCase();
+
+        if (state.lbTab === "factions") {
+          el.lbPlayerBadge.classList.add("hidden");
+          el.lbLocateBtn.classList.add("hidden");
+
+          el.lbHead.innerHTML = `
+            <tr>
+              <th>RANK</th>
+              <th>阵营</th>
+              <th class="num">阵营总积分</th>
+              <th class="num">夺冠</th>
+              <th class="num">胜 - 负 (胜率)</th>
+              <th>阵营 MVP</th>
+            </tr>
+          `;
+
+          const facRows = FACTIONS.map(f => {
+            let pts = 0, wins = 0, losses = 0, titles = 0;
+            let mvp = null, mvpPts = -1;
+            CHARACTERS.filter(c => c.faction === f.name).forEach(c => {
+              const rec = state.leaderboard.records[c.id];
+              if (rec) {
+                pts += rec.pts;
+                wins += rec.wins;
+                losses += rec.losses;
+                titles += rec.titles;
+                if (rec.pts > mvpPts) {
+                  mvpPts = rec.pts;
+                  mvp = c;
+                }
+              }
+            });
+            const games = wins + losses;
+            const winRate = games > 0 ? (wins / games) * 100 : 0;
+            return { name: f.name, pts, wins, losses, games, winRate, titles, mvp, mvpPts };
+          });
+
+          facRows.sort((a, b) => b.pts - a.pts || b.titles - a.titles || b.wins - a.wins);
+          facRows.forEach((r, idx) => (r.rank = idx + 1));
+
+          const filtered = q ? facRows.filter(r => r.name.toLowerCase().includes(q) || (r.mvp && r.mvp.name.toLowerCase().includes(q))) : facRows;
+
+          if (filtered.length === 0) {
+            el.lbBody.innerHTML = `<tr><td colspan="6" class="lb-empty">无匹配阵营</td></tr>`;
+            return;
+          }
+
+          const frag = document.createDocumentFragment();
+          filtered.forEach(r => {
+            const tr = document.createElement("tr");
+            const rCls = r.rank <= 3 ? ` r${r.rank}` : "";
+            const mvpHtml = r.mvp && r.mvpPts > 0
+              ? `${r.mvp.emoji} ${r.mvp.name} <span class="lb-char-sub">(${r.mvpPts}分)</span>`
+              : `<span class="lb-char-sub">-</span>`;
+            tr.innerHTML = `
+              <td class="lb-rank${rCls}">#${r.rank}</td>
+              <td><span class="lb-char-name">${r.name}</span><span class="lb-char-sub">16人</span></td>
+              <td class="num"><span class="lb-pts">${r.pts.toLocaleString("zh-CN")}</span></td>
+              <td class="num"><span class="lb-titles">${r.titles > 0 ? `🏆 ${r.titles}` : "-"}</span></td>
+              <td class="num"><span class="lb-wl">${r.wins}-${r.losses}${r.games > 0 ? ` (${r.winRate.toFixed(1)}%)` : ""}</span></td>
+              <td>${mvpHtml}</td>
+            `;
+            frag.appendChild(tr);
+          });
+          el.lbBody.innerHTML = "";
+          el.lbBody.appendChild(frag);
+          return;
+        }
+
+        // Character leaderboard: 'all' (cumulative) or 'current' (active season)
+        const isCurrent = state.lbTab === "current";
+        const sourceRecords = isCurrent ? state.currentSeasonRecords : state.leaderboard.records;
+        const ranked = buildRankedCharacters(sourceRecords);
+
+        // Update player rank badge & locate button
+        if (state.selectedCharId) {
+          const pRow = ranked.find(r => r.char.id === state.selectedCharId);
+          if (pRow) {
+            el.lbPlayerBadge.textContent = `本命：#${pRow.rank} · ${pRow.pts} 分`;
+            el.lbPlayerBadge.classList.remove("hidden");
+            el.lbLocateBtn.classList.remove("hidden");
+          }
+        } else {
+          el.lbPlayerBadge.classList.add("hidden");
+          el.lbLocateBtn.classList.add("hidden");
+        }
+
+        el.lbHead.innerHTML = `
+          <tr>
+            <th>RANK</th>
+            <th>角色</th>
+            <th class="num">${isCurrent ? "本届积分" : "总积分"}</th>
+            <th class="num">夺冠</th>
+            <th class="num">胜 - 负 (胜率)</th>
+            <th>最佳战绩</th>
+          </tr>
+        `;
+
+        const filtered = q
+          ? ranked.filter(r =>
+              r.char.name.toLowerCase().includes(q) ||
+              r.char.faction.toLowerCase().includes(q) ||
+              pad3(r.char.id).includes(q)
+            )
+          : ranked;
+
+        if (filtered.length === 0) {
+          el.lbBody.innerHTML = `<tr><td colspan="6" class="lb-empty">无匹配角色</td></tr>`;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach(r => {
+          const tr = document.createElement("tr");
+          const isYou = r.char.id === state.selectedCharId;
+          if (isYou) {
+            tr.className = "is-you";
+            tr.id = "lbPlayerRow";
+          }
+          const rCls = r.rank <= 3 && r.pts > 0 ? ` r${r.rank}` : "";
+          const best = formatBestRank(r.bestRank, r.games > 0);
+          const deltaHtml = !isCurrent && r.curPts > 0
+            ? `<span class="lb-delta">+${r.curPts}</span>`
+            : "";
+
+          tr.innerHTML = `
+            <td class="lb-rank${rCls}">#${r.rank}</td>
+            <td>
+              <div class="lb-char">
+                <span class="lb-char-emoji">${r.char.emoji}</span>
+                <span class="lb-char-name">${r.char.name}</span>
+                ${isYou ? '<span class="ms-you">YOU</span>' : ""}
+                <span class="lb-char-sub">${r.char.faction}</span>
+              </div>
+            </td>
+            <td class="num"><span class="lb-pts">${r.pts.toLocaleString("zh-CN")}</span>${deltaHtml}</td>
+            <td class="num"><span class="lb-titles">${r.titles > 0 ? `🏆 ${r.titles}` : "-"}</span></td>
+            <td class="num"><span class="lb-wl">${r.wins}-${r.losses}${r.games > 0 ? ` (${r.winRate.toFixed(0)}%)` : ""}</span></td>
+            <td><span class="lb-best ${best.cls}">${best.text}</span></td>
+          `;
+          frag.appendChild(tr);
+        });
+
+        el.lbBody.innerHTML = "";
+        el.lbBody.appendChild(frag);
+      }
+
+      function locatePlayerInLeaderboard() {
+        if (!state.selectedCharId) return;
+        if (state.lbTab === "factions") {
+          state.lbTab = "all";
+          el.lbTabs.forEach(t => t.classList.toggle("active", t.dataset.lbtab === "all"));
+        }
+        if (state.lbSearch) {
+          state.lbSearch = "";
+          el.lbSearch.value = "";
+        }
+        renderLeaderboard();
+        const row = document.getElementById("lbPlayerRow");
+        if (row) row.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function handleResetLeaderboard() {
+        if (state.busy) return;
+        if (!state.lbResetArmed) {
+          state.lbResetArmed = true;
+          el.lbResetBtn.textContent = "确认清空？";
+          clearTimeout(state.lbResetTimer);
+          state.lbResetTimer = setTimeout(() => {
+            state.lbResetArmed = false;
+            el.lbResetBtn.textContent = "清空积分";
+          }, 3000);
+          return;
+        }
+        clearTimeout(state.lbResetTimer);
+        state.lbResetArmed = false;
+        el.lbResetBtn.textContent = "清空积分";
+        state.leaderboard = { seasons: 0, records: {} };
+        state.currentSeasonRecords = {};
+        saveLeaderboard();
+        renderLeaderboard();
       }
 
       async function toggleAutoRun() {
@@ -3005,6 +3550,7 @@
         el.startTournamentBtn.disabled = flag || !state.selectedCharId;
         el.rematchSameBtn.disabled = flag;
         el.reselectBtn.disabled = flag;
+        el.lbResetBtn.disabled = flag;
         if (flag) {
           el.runRoundBtn.disabled = true;
           if (!state.autoRunning) el.autoRunBtn.disabled = true;
@@ -3040,6 +3586,9 @@
       }
 
       // ---------- Event Listeners ----------
+      el.jumpToLbBtn.addEventListener("click", () => {
+        el.leaderboardSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
       el.openDrawerBtn.addEventListener("click", openDrawer);
       el.sourceQuickChip.addEventListener("click", openDrawer);
       el.closeDrawerBtn.addEventListener("click", closeDrawer);
@@ -3076,11 +3625,29 @@
         if (rd) renderMatchList(rd);
       });
 
+      el.lbTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          state.lbTab = tab.dataset.lbtab;
+          el.lbTabs.forEach(t => t.classList.toggle("active", t === tab));
+          renderLeaderboard();
+        });
+      });
+
+      el.lbSearch.addEventListener("input", e => {
+        state.lbSearch = e.target.value;
+        renderLeaderboard();
+      });
+
+      el.lbLocateBtn.addEventListener("click", locatePlayerInLeaderboard);
+      el.lbResetBtn.addEventListener("click", handleResetLeaderboard);
+
       // ---------- Init ----------
+      loadLeaderboard();
       renderFactionPills();
       renderRosterGrid();
       updateMonitorUI();
       renderScoreboard();
+      renderLeaderboard();
     })();
   </script>
 </body>
