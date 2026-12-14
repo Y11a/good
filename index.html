@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>真随机百签抽签 · 零伪随机纯本地物理噪声</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c83b2b'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff8f0' font-family='serif' font-weight='bold'%3E%E7%AD%BE%3C/text%3E%3C/svg%3E" />
+  <title>128 强真随机猜拳大赛 · 零伪随机物理噪声淘汰赛</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c83b2b'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' fill='%23fff8f0'%3E%E2%9C%8C%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f6f2ea;
@@ -16,35 +16,6 @@
       --text-muted: #6b675f;
       --text-soft: #979186;
 
-      /* 7-tier palette */
-      --t-daji: #b8251a;
-      --t-daji-bg: #fef0ee;
-      --t-daji-bd: #f0b8b0;
-
-      --t-zhongji: #ce462a;
-      --t-zhongji-bg: #fdf3f0;
-      --t-zhongji-bd: #f2cabd;
-
-      --t-xiaoji: #d6762c;
-      --t-xiaoji-bg: #fef6ee;
-      --t-xiaoji-bd: #f3d4b4;
-
-      --t-ping: #8f7236;
-      --t-ping-bg: #faf6eb;
-      --t-ping-bd: #e5d7b3;
-
-      --t-xiaoxiong: #546e85;
-      --t-xiaoxiong-bg: #f2f6f9;
-      --t-xiaoxiong-bd: #cad8e4;
-
-      --t-zhongxiong: #33485e;
-      --t-zhongxiong-bg: #eef2f6;
-      --t-zhongxiong-bd: #b9c8d6;
-
-      --t-daxiong: #1f2b38;
-      --t-daxiong-bg: #ebeff3;
-      --t-daxiong-bd: #a8b7c6;
-
       --good: #c83b2b;
       --good-dark: #a62c1e;
       --good-bg: #fdf2f0;
@@ -55,10 +26,15 @@
       --bad-bg: #f1f5f8;
       --bad-border: #cad6e2;
 
+      --gold: #a57c42;
+      --gold-bg: #fbf6e9;
+      --gold-border: #e5d4a8;
+
       --ok: #25855a;
+      --ok-bg: #edf8f2;
+      --ok-border: #bfe4cf;
       --warn: #c0711f;
       --err: #c53030;
-      --gold: #a57c42;
 
       --shadow-sm: 0 2px 8px rgba(42, 34, 22, 0.04);
       --shadow-md: 0 10px 30px rgba(42, 34, 22, 0.07);
@@ -76,18 +52,18 @@
     body {
       font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 14% 8%, rgba(200, 59, 43, 0.055), transparent 40%),
+        radial-gradient(circle at 12% 8%, rgba(200, 59, 43, 0.055), transparent 40%),
         radial-gradient(circle at 88% 92%, rgba(51, 72, 94, 0.06), transparent 44%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
-      padding: 26px 16px 56px;
+      padding: 24px 16px 60px;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 860px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -113,9 +89,9 @@
 
     .header h1 {
       font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
-      font-size: 2rem;
+      font-size: 1.95rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       color: var(--text);
     }
 
@@ -131,11 +107,11 @@
     }
 
     .subtitle {
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
-    /* Entropy Source Selector */
+    /* Entropy Source Bar */
     .source-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -195,7 +171,7 @@
       background: var(--surface-subtle);
       color: var(--text-muted);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      padding: 9px 12px;
       cursor: pointer;
       transition: all 0.16s ease;
       text-align: left;
@@ -204,7 +180,7 @@
       gap: 2px;
     }
 
-    .source-pill:hover {
+    .source-pill:hover:not(:disabled) {
       border-color: #cfc5b4;
       color: var(--text);
       background: #fff;
@@ -217,6 +193,11 @@
       box-shadow: 0 4px 12px rgba(31, 36, 40, 0.16);
     }
 
+    .source-pill:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .source-pill .pill-name {
       font-size: 0.84rem;
       font-weight: 600;
@@ -224,22 +205,21 @@
     }
 
     .source-pill .pill-desc {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       opacity: 0.78;
       line-height: 1.3;
     }
 
-    /* Live Hardware Monitor Strip */
     .monitor-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
       background: var(--surface-subtle);
       border: 1px dashed var(--border);
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       flex-wrap: wrap;
     }
@@ -263,20 +243,16 @@
       flex-shrink: 0;
     }
 
-    .cam-preview.visible {
-      display: block;
-    }
+    .cam-preview.visible { display: block; }
 
     .meter-wrap {
       display: none;
       align-items: center;
       gap: 8px;
-      min-width: 170px;
+      min-width: 160px;
     }
 
-    .meter-wrap.visible {
-      display: flex;
-    }
+    .meter-wrap.visible { display: flex; }
 
     .meter-track {
       flex: 1;
@@ -293,316 +269,92 @@
       transition: width 0.08s linear;
     }
 
-    /* Main Draw Stage */
-    .stage-card {
+    .entropy-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    /* Generic Panel */
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 30px 24px 26px;
+      padding: 20px 22px;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
+      gap: 16px;
     }
 
-    .stage-card::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border: 1px solid rgba(165, 124, 66, 0.14);
-      border-radius: 14px;
-      pointer-events: none;
-    }
+    .hidden { display: none !important; }
 
-    .lot-meta-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      min-height: 24px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .lot-num-badge {
-      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+    .next-preview {
       font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
       color: var(--text-muted);
-    }
-
-    .lot-rank-badge {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 2px 9px;
+      background: #fff;
+      border: 1px dashed var(--gold-border);
+      padding: 5px 13px;
       border-radius: 999px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-soft);
     }
 
-    .fortune-emblem {
-      width: 152px;
-      height: 152px;
-      border-radius: 28px;
+    .next-preview strong {
+      color: var(--text);
+    }
+
+    .panel-head {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background: var(--surface-subtle);
-      border: 2px solid var(--border);
-      position: relative;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  background-color 0.25s ease,
-                  border-color 0.25s ease,
-                  box-shadow 0.25s ease;
-      user-select: none;
-      z-index: 1;
-    }
-
-    .fortune-emblem.tier-daji {
-      background: linear-gradient(155deg, #fff5f0 0%, var(--t-daji-bg) 100%);
-      border-color: var(--t-daji-bd);
-      box-shadow: 0 12px 32px rgba(184, 37, 26, 0.18), inset 0 0 0 1px rgba(212, 154, 42, 0.25);
-    }
-    .fortune-emblem.tier-zhongji {
-      background: var(--t-zhongji-bg);
-      border-color: var(--t-zhongji-bd);
-      box-shadow: 0 12px 28px rgba(206, 70, 42, 0.14);
-    }
-    .fortune-emblem.tier-xiaoji {
-      background: var(--t-xiaoji-bg);
-      border-color: var(--t-xiaoji-bd);
-      box-shadow: 0 12px 26px rgba(214, 118, 44, 0.13);
-    }
-    .fortune-emblem.tier-ping {
-      background: var(--t-ping-bg);
-      border-color: var(--t-ping-bd);
-      box-shadow: 0 12px 24px rgba(143, 114, 54, 0.12);
-    }
-    .fortune-emblem.tier-xiaoxiong {
-      background: var(--t-xiaoxiong-bg);
-      border-color: var(--t-xiaoxiong-bd);
-      box-shadow: 0 12px 24px rgba(84, 110, 133, 0.13);
-    }
-    .fortune-emblem.tier-zhongxiong {
-      background: var(--t-zhongxiong-bg);
-      border-color: var(--t-zhongxiong-bd);
-      box-shadow: 0 12px 28px rgba(51, 72, 94, 0.15);
-    }
-    .fortune-emblem.tier-daxiong {
-      background: var(--t-daxiong-bg);
-      border-color: var(--t-daxiong-bd);
-      box-shadow: 0 12px 30px rgba(31, 43, 56, 0.18);
-    }
-
-    .fortune-emblem.pop {
-      animation: stampPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes stampPop {
-      0% { transform: scale(0.86) rotate(-4deg); }
-      55% { transform: scale(1.06) rotate(1.5deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-
-    .emblem-char {
-      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
-      font-size: 3rem;
-      line-height: 1.05;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding-left: 0.06em;
-      color: var(--text-soft);
-      transition: color 0.2s ease;
-    }
-
-    .fortune-emblem.tier-daji .emblem-char { color: var(--t-daji); }
-    .fortune-emblem.tier-zhongji .emblem-char { color: var(--t-zhongji); }
-    .fortune-emblem.tier-xiaoji .emblem-char { color: var(--t-xiaoji); }
-    .fortune-emblem.tier-ping .emblem-char { color: var(--t-ping); }
-    .fortune-emblem.tier-xiaoxiong .emblem-char { color: var(--t-xiaoxiong); }
-    .fortune-emblem.tier-zhongxiong .emblem-char { color: var(--t-zhongxiong); }
-    .fortune-emblem.tier-daxiong .emblem-char { color: var(--t-daxiong); }
-
-    .emblem-sub {
-      margin-top: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      color: var(--text-soft);
-      padding-left: 0.16em;
-    }
-
-    .fortune-emblem.tier-daji .emblem-sub { color: var(--t-daji); }
-    .fortune-emblem.tier-zhongji .emblem-sub { color: var(--t-zhongji); }
-    .fortune-emblem.tier-xiaoji .emblem-sub { color: var(--t-xiaoji); }
-    .fortune-emblem.tier-ping .emblem-sub { color: var(--t-ping); }
-    .fortune-emblem.tier-xiaoxiong .emblem-sub { color: var(--t-xiaoxiong); }
-    .fortune-emblem.tier-zhongxiong .emblem-sub { color: var(--t-zhongxiong); }
-    .fortune-emblem.tier-daxiong .emblem-sub { color: var(--t-daxiong); }
-
-    .result-message {
-      margin-top: 16px;
-      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
-      font-size: 1.24rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      min-height: 1.5em;
-      color: var(--text);
-      position: relative;
-      z-index: 1;
-    }
-
-    .result-message.error {
-      font-family: inherit;
-      letter-spacing: 0;
-      color: var(--err);
-      font-size: 0.94rem;
-      font-weight: 600;
-    }
-
-    /* Fortune Poem & Interpretation Box */
-    .lot-detail {
-      margin-top: 12px;
-      width: 100%;
-      max-width: 580px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      display: none;
-      flex-direction: column;
-      gap: 9px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .lot-detail.visible {
-      display: flex;
-    }
-
-    .lot-poem {
-      font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
-      font-size: 1.04rem;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: 0.08em;
-      line-height: 1.65;
-    }
-
-    .lot-desc {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .lot-advice {
-      display: flex;
-      justify-content: center;
+      justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding-top: 2px;
     }
 
-    .advice-pill {
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .advice-pill.yi {
-      background: #edf8f2;
-      color: #1f6d4a;
-      border: 1px solid #c5e6d3;
-    }
-
-    .advice-pill.ji {
-      background: #f5f2f0;
-      color: #6b584c;
-      border: 1px solid #e1d7d0;
-    }
-
-    .advice-pill strong {
+    .panel-title {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 1.18rem;
       font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text);
     }
 
-    .trace-line {
-      margin-top: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.75rem;
-      color: var(--text-soft);
-      min-height: 1.4em;
-      word-break: break-all;
-      max-width: 100%;
-      position: relative;
-      z-index: 1;
+    .panel-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
 
-    /* Action Buttons */
-    .actions {
-      margin-top: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-    }
-
-    .btn-draw {
+    /* Buttons */
+    .btn-primary {
       appearance: none;
       border: none;
       background: linear-gradient(180deg, #d44635 0%, #b73223 100%);
       color: #fff;
-      font-size: 1.12rem;
+      font-size: 0.98rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
-      padding: 15px 52px;
+      letter-spacing: 0.08em;
+      padding: 12px 28px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(183, 50, 35, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 18px rgba(183, 50, 35, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
-      position: relative;
-      z-index: 1;
+      white-space: nowrap;
     }
 
-    .btn-draw:hover:not(:disabled) {
+    .btn-primary:hover:not(:disabled) {
       filter: brightness(1.04);
-      box-shadow: 0 10px 24px rgba(183, 50, 35, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3);
       transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(183, 50, 35, 0.32);
     }
 
-    .btn-draw:active:not(:disabled) {
+    .btn-primary:active:not(:disabled) {
       transform: translateY(1px) scale(0.985);
-      box-shadow: 0 4px 12px rgba(183, 50, 35, 0.25);
     }
 
-    .btn-draw:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .secondary-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 1;
+    .btn-primary:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+      box-shadow: none;
     }
 
     .btn-ghost {
@@ -611,10 +363,12 @@
       border: 1px solid var(--border);
       color: var(--text-muted);
       font-size: 0.82rem;
-      padding: 6px 14px;
+      font-weight: 500;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
     .btn-ghost:hover:not(:disabled) {
@@ -624,9 +378,9 @@
     }
 
     .btn-ghost.accent {
-      border-color: rgba(165, 124, 66, 0.45);
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
       color: #7c5b2b;
-      background: #fbf7ef;
     }
 
     .btn-ghost.accent:hover:not(:disabled) {
@@ -636,9 +390,9 @@
     }
 
     .btn-ghost.danger:hover:not(:disabled) {
+      background: var(--good-bg);
       border-color: var(--good-border);
       color: var(--good);
-      background: var(--good-bg);
     }
 
     .btn-ghost:disabled {
@@ -646,370 +400,711 @@
       cursor: not-allowed;
     }
 
-    .shortcut-hint {
-      font-size: 0.75rem;
-      color: var(--text-soft);
-    }
-
-    kbd {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      padding: 1px 6px;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-    }
-
-    /* Macro 3-group Summary Cards (吉 / 平 / 凶) */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    /* Phase 1: Character Selection */
+    .selected-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .stat-card {
-      background: var(--surface);
+    .selected-banner.ready {
+      background: linear-gradient(135deg, #fff8f6 0%, var(--good-bg) 100%);
+      border-color: var(--good-border);
+    }
+
+    .selected-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .selected-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #fff;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
       box-shadow: var(--shadow-sm);
+    }
+
+    .selected-banner.ready .selected-avatar {
+      border-color: var(--good-border);
+    }
+
+    .selected-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .selected-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .selected-bio {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .selected-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-toolbar {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .stat-card.good { border-top: 3px solid var(--good); }
-    .stat-card.neutral { border-top: 3px solid var(--t-ping); }
-    .stat-card.bad { border-top: 3px solid var(--bad); }
-
-    .stat-header {
+    .search-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .faction-pills {
+      display: flex;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
-    .stat-title {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 600;
-      font-size: 0.92rem;
+    .faction-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 0.77rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
     }
 
-    .stat-tag {
-      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      display: inline-flex;
+    .faction-pill:hover {
+      background: #fff;
+      color: var(--text);
+      border-color: #cfc5b4;
+    }
+
+    .faction-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding: 2px 4px 4px 2px;
+    }
+
+    .char-card {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 0.84rem;
-      font-weight: 700;
+      gap: 9px;
+      transition: all 0.14s ease;
+      position: relative;
+      color: var(--text);
+    }
+
+    .char-card:hover {
+      background: #fff;
+      border-color: #cfc5b4;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .char-card.selected {
+      background: var(--good-bg);
+      border-color: var(--good);
+      box-shadow: 0 0 0 1px var(--good), 0 4px 12px rgba(200, 59, 43, 0.16);
+    }
+
+    .char-emoji {
+      font-size: 1.45rem;
+      line-height: 1;
       flex-shrink: 0;
     }
 
-    .stat-card.good .stat-tag {
-      background: var(--good-bg);
-      color: var(--good);
-      border: 1px solid var(--good-border);
+    .char-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
     }
 
-    .stat-card.neutral .stat-tag {
-      background: var(--t-ping-bg);
-      color: var(--t-ping);
-      border: 1px solid var(--t-ping-bd);
+    .char-name-line {
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .stat-card.bad .stat-tag {
-      background: var(--bad-bg);
-      color: var(--bad);
-      border: 1px solid var(--bad-border);
-    }
-
-    .stat-streak {
-      font-size: 0.74rem;
+    .char-no {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.66rem;
       color: var(--text-soft);
-      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .char-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .char-faction {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Phase 2: Tournament Arena */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .step-node {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 6px;
+      text-align: center;
+      cursor: default;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .step-node.clickable {
+      cursor: pointer;
+    }
+
+    .step-node.clickable:hover {
+      border-color: #c8bca8;
+      background: #fff;
+    }
+
+    .step-node.done {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .step-node.current {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(31, 36, 40, 0.15);
+    }
+
+    .step-node.viewing {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+    }
+
+    .step-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .step-sub {
+      font-size: 0.67rem;
+      opacity: 0.78;
+    }
+
+    /* Spotlight Card (Player's Character or Champion) */
+    .spotlight-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: linear-gradient(180deg, #fffdfa 0%, var(--surface-subtle) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card.state-win {
+      border-color: var(--good-border);
+      background: linear-gradient(180deg, #fff8f6 0%, var(--good-bg) 100%);
+    }
+
+    .spotlight-card.state-lose {
+      border-color: var(--bad-border);
+      background: linear-gradient(180deg, #f8fafc 0%, var(--bad-bg) 100%);
+    }
+
+    .spotlight-card.state-champion {
+      border-color: var(--gold);
+      background: linear-gradient(155deg, #fffbf0 0%, #fef2e8 55%, #fff7df 100%);
+      box-shadow: 0 12px 32px rgba(165, 124, 66, 0.18);
+    }
+
+    .spotlight-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .spotlight-card.state-win .spotlight-kicker {
+      color: var(--good);
+      border-color: var(--good-border);
+    }
+
+    .spotlight-card.state-lose .spotlight-kicker {
+      color: var(--bad);
+      border-color: var(--bad-border);
+    }
+
+    .spotlight-card.state-champion .spotlight-kicker {
+      color: #8c5c12;
+      border-color: var(--gold-border);
+      background: #fffaf0;
+    }
+
+    .duel-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .duel-fighter {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 138px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .duel-fighter.is-winner {
+      border-color: var(--good);
+      box-shadow: 0 6px 18px rgba(200, 59, 43, 0.14);
+    }
+
+    .duel-fighter.is-loser {
+      opacity: 0.58;
+      border-style: dashed;
+    }
+
+    .duel-fighter-emoji {
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .duel-fighter-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .duel-fighter-tag {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+    }
+
+    .duel-vs {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      min-width: 110px;
+    }
+
+    .vs-badge {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .throw-sequence {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .throw-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
       white-space: nowrap;
     }
 
-    .stat-metrics {
+    .throw-pill.tie {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: #846126;
+    }
+
+    .throw-pill.decided {
+      background: var(--good-bg);
+      border-color: var(--good-border);
+      color: var(--good-dark);
+    }
+
+    .spotlight-msg {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .spotlight-msg.error {
+      color: var(--err);
+      font-size: 0.92rem;
+    }
+
+    .spotlight-trace {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.73rem;
+      color: var(--text-soft);
+      word-break: break-all;
+      max-width: 100%;
+    }
+
+    /* Progress bar during round execution */
+    .progress-wrap {
+      width: 100%;
+      max-width: 440px;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .progress-wrap.visible { display: flex; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-accent);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d44635, #e68a2e);
+      transition: width 0.08s linear;
+    }
+
+    .progress-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .arena-actions {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    /* Round Settlement Stats */
+    .settlement-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
 
-    .metric-block {
+    .mini-stat {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
 
-    .metric-label {
-      font-size: 0.74rem;
+    .mini-stat-label {
+      font-size: 0.73rem;
       color: var(--text-soft);
     }
 
-    .metric-value {
-      font-size: 1.65rem;
+    .mini-stat-val {
+      font-size: 1.15rem;
       font-weight: 700;
-      line-height: 1.1;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
+      color: var(--text);
     }
 
-    .stat-card.good .metric-value.freq { color: var(--good); }
-    .stat-card.neutral .metric-value.freq { color: var(--t-ping); }
-    .stat-card.bad .metric-value.freq { color: var(--bad); }
-
-    .metric-unit {
-      font-size: 0.82rem;
-      font-weight: 500;
+    .mini-stat-sub {
+      font-size: 0.71rem;
       color: var(--text-muted);
-      margin-left: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Panel Card */
-    .panel-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
+    /* RPS Throw Distribution Bar */
+    .rps-bar-wrap {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 6px;
     }
 
-    .panel-top {
+    .rps-legend {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-    }
-
-    .panel-title {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .summary-meta {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
+    }
+
+    .rps-track {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
       display: flex;
-      gap: 12px;
+      background: var(--bg-accent);
+    }
+
+    .rps-seg-rock { background: #c83b2b; transition: width 0.25s ease; }
+    .rps-seg-scissors { background: #c58b2b; transition: width 0.25s ease; }
+    .rps-seg-paper { background: #3b5978; transition: width 0.25s ease; }
+
+    /* Match List */
+    .match-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    /* 7-Tier Breakdown Bars */
-    .tier-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-    }
-
-    .tier-cell {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 8px 9px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      text-align: center;
-    }
-
-    .tier-pill-name {
-      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 5px;
-    }
-
-    .tier-cell[data-tier="daji"] .tier-pill-name { background: var(--t-daji-bg); color: var(--t-daji); border: 1px solid var(--t-daji-bd); }
-    .tier-cell[data-tier="zhongji"] .tier-pill-name { background: var(--t-zhongji-bg); color: var(--t-zhongji); border: 1px solid var(--t-zhongji-bd); }
-    .tier-cell[data-tier="xiaoji"] .tier-pill-name { background: var(--t-xiaoji-bg); color: var(--t-xiaoji); border: 1px solid var(--t-xiaoji-bd); }
-    .tier-cell[data-tier="ping"] .tier-pill-name { background: var(--t-ping-bg); color: var(--t-ping); border: 1px solid var(--t-ping-bd); }
-    .tier-cell[data-tier="xiaoxiong"] .tier-pill-name { background: var(--t-xiaoxiong-bg); color: var(--t-xiaoxiong); border: 1px solid var(--t-xiaoxiong-bd); }
-    .tier-cell[data-tier="zhongxiong"] .tier-pill-name { background: var(--t-zhongxiong-bg); color: var(--t-zhongxiong); border: 1px solid var(--t-zhongxiong-bd); }
-    .tier-cell[data-tier="daxiong"] .tier-pill-name { background: var(--t-daxiong-bg); color: var(--t-daxiong); border: 1px solid var(--t-daxiong-bd); }
-
-    .tier-cell-count {
-      font-size: 1.08rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      margin-top: 2px;
-    }
-
-    .tier-cell-pct {
-      font-size: 0.74rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--text-muted);
-    }
-
-    .tier-cell-exp {
-      font-size: 0.68rem;
-      color: var(--text-soft);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .tier-bar-track {
-      width: 100%;
-      height: 4px;
-      border-radius: 99px;
-      background: #e9e3d7;
-      overflow: hidden;
-      margin-top: 2px;
-    }
-
-    .tier-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 99px;
-      transition: width 0.25s ease;
-    }
-
-    /* Ratio Bar */
-    .ratio-wrap {
-      position: relative;
-      padding-top: 4px;
-      padding-bottom: 18px;
-    }
-
-    .ratio-track {
-      height: 16px;
-      border-radius: 999px;
-      background: var(--bg-accent);
-      overflow: hidden;
-      display: flex;
-      position: relative;
-    }
-
-    .ratio-seg {
-      height: 100%;
-      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .ratio-good { background: linear-gradient(90deg, #b8251a, #d6762c); width: 43%; }
-    .ratio-ping { background: linear-gradient(90deg, #a78642, #c5a55b); width: 14%; }
-    .ratio-bad { background: linear-gradient(90deg, #546e85, #1f2b38); width: 43%; }
-
-    .ratio-track.empty .ratio-seg {
-      opacity: 0.22;
-    }
-
-    .ratio-midline {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      height: 24px;
-      width: 2px;
-      background: rgba(31, 36, 40, 0.42);
-      transform: translateX(-50%);
-      pointer-events: none;
-    }
-
-    .ratio-midlabel {
-      position: absolute;
-      left: 50%;
-      bottom: 0;
-      transform: translateX(-50%);
-      font-size: 0.72rem;
-      color: var(--text-soft);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    /* Frequency Convergence Chart */
-    .chart-box {
-      width: 100%;
-      height: 172px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      position: relative;
-      overflow: hidden;
-    }
-
-    canvas#freqChart {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .chart-empty {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.84rem;
-      color: var(--text-soft);
-      pointer-events: none;
-    }
-
-    /* Recent History */
-    .history-list {
+    .match-filters {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      min-height: 30px;
+    }
+
+    .match-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .match-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .match-card.involves-player {
+      background: #fff9f7;
+      border-color: var(--good-border);
+      box-shadow: 0 2px 10px rgba(200, 59, 43, 0.08);
+    }
+
+    .match-top {
+      display: flex;
       align-items: center;
-    }
-
-    .history-chip {
-      appearance: none;
-      height: 28px;
-      padding: 0 8px;
-      border-radius: 7px;
-      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
-      font-size: 0.77rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .history-chip:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    .history-chip .chip-no {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.68rem;
-      font-weight: 500;
-      opacity: 0.78;
-    }
-
-    .history-chip.tier-daji { background: var(--t-daji-bg); color: var(--t-daji); border: 1px solid var(--t-daji-bd); }
-    .history-chip.tier-zhongji { background: var(--t-zhongji-bg); color: var(--t-zhongji); border: 1px solid var(--t-zhongji-bd); }
-    .history-chip.tier-xiaoji { background: var(--t-xiaoji-bg); color: var(--t-xiaoji); border: 1px solid var(--t-xiaoji-bd); }
-    .history-chip.tier-ping { background: var(--t-ping-bg); color: var(--t-ping); border: 1px solid var(--t-ping-bd); }
-    .history-chip.tier-xiaoxiong { background: var(--t-xiaoxiong-bg); color: var(--t-xiaoxiong); border: 1px solid var(--t-xiaoxiong-bd); }
-    .history-chip.tier-zhongxiong { background: var(--t-zhongxiong-bg); color: var(--t-zhongxiong); border: 1px solid var(--t-zhongxiong-bd); }
-    .history-chip.tier-daxiong { background: var(--t-daxiong-bg); color: var(--t-daxiong); border: 1px solid var(--t-daxiong-bd); }
-
-    .history-chip.latest {
-      transform: scale(1.06);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-    }
-
-    .history-empty {
-      font-size: 0.82rem;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
       color: var(--text-soft);
+    }
+
+    .match-pair {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .match-side {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .match-side.right {
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    .match-side.loser {
+      opacity: 0.5;
+    }
+
+    .match-side.loser .ms-name {
+      text-decoration: line-through;
+    }
+
+    .ms-emoji {
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .ms-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ms-you {
+      font-size: 0.65rem;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: var(--good);
+      color: #fff;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .ms-win-mark {
+      font-size: 0.68rem;
+      color: var(--ok);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .match-throws {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .mini-throw {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .mini-throw.tie {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: #8a6423;
+    }
+
+    .match-trace-mini {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.67rem;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Champion Road (Top 8 / Winner Path) */
+    .road-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .road-step {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .road-round {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--gold);
     }
 
     /* Collapsible Algorithm Details */
@@ -1061,210 +1156,17 @@
       font-size: 0.82rem;
     }
 
-    /* Fortune Catalog Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(25, 22, 18, 0.52);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
+    @media (max-width: 820px) {
+      .roster-grid { grid-template-columns: repeat(2, 1fr); }
+      .settlement-grid { grid-template-columns: repeat(2, 1fr); }
+      .match-list { grid-template-columns: 1fr; }
+      .stepper { grid-template-columns: repeat(4, 1fr); }
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-dialog {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 24px 60px rgba(25, 22, 18, 0.24);
-      width: 100%;
-      max-width: 820px;
-      max-height: 86vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .modal-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-title {
-      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .modal-close {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 1rem;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-close:hover {
-      background: #fff;
-      color: var(--text);
-      border-color: #cfc5b4;
-    }
-
-    .modal-filters {
-      padding: 10px 20px;
-      background: var(--surface-subtle);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .filter-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-muted);
-      font-size: 0.76rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .filter-btn.active {
-      background: var(--text);
-      border-color: var(--text);
-      color: #fff;
-    }
-
-    .modal-body {
-      padding: 16px 20px 22px;
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .catalog-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 13px;
-      background: var(--surface-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .catalog-card.seen {
-      background: #fff;
-      border-color: #d6cbb9;
-    }
-
-    .catalog-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .catalog-card-title {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .catalog-no {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      color: var(--text-soft);
-    }
-
-    .catalog-tier {
-      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-
-    .catalog-tier.tier-daji { background: var(--t-daji-bg); color: var(--t-daji); border: 1px solid var(--t-daji-bd); }
-    .catalog-tier.tier-zhongji { background: var(--t-zhongji-bg); color: var(--t-zhongji); border: 1px solid var(--t-zhongji-bd); }
-    .catalog-tier.tier-xiaoji { background: var(--t-xiaoji-bg); color: var(--t-xiaoji); border: 1px solid var(--t-xiaoji-bd); }
-    .catalog-tier.tier-ping { background: var(--t-ping-bg); color: var(--t-ping); border: 1px solid var(--t-ping-bd); }
-    .catalog-tier.tier-xiaoxiong { background: var(--t-xiaoxiong-bg); color: var(--t-xiaoxiong); border: 1px solid var(--t-xiaoxiong-bd); }
-    .catalog-tier.tier-zhongxiong { background: var(--t-zhongxiong-bg); color: var(--t-zhongxiong); border: 1px solid var(--t-zhongxiong-bd); }
-    .catalog-tier.tier-daxiong { background: var(--t-daxiong-bg); color: var(--t-daxiong); border: 1px solid var(--t-daxiong-bd); }
-
-    .catalog-count {
-      font-size: 0.72rem;
-      color: var(--text-soft);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .catalog-count.hit {
-      color: var(--good);
-      font-weight: 600;
-    }
-
-    .catalog-poem {
-      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
-      font-size: 0.84rem;
-      color: var(--text);
-    }
-
-    .catalog-desc {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .catalog-yiji {
-      font-size: 0.72rem;
-      color: var(--text-soft);
-      margin-top: 2px;
-    }
-
-    @media (max-width: 740px) {
-      .source-pills {
-        grid-template-columns: 1fr;
-      }
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-      .tier-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-      .modal-body {
-        grid-template-columns: 1fr;
-      }
-      .btn-draw {
-        width: 100%;
-        max-width: 280px;
-      }
+    @media (max-width: 600px) {
+      .source-pills { grid-template-columns: 1fr; }
+      .roster-grid { grid-template-columns: 1fr; }
+      .header h1 { font-size: 1.55rem; }
     }
   </style>
 </head>
@@ -1272,10 +1174,10 @@
   <main class="container">
     <header class="header">
       <div class="title-row">
-        <h1>真随机百签抽签</h1>
-        <span class="badge-seal">零伪随机 · 纯本地离线</span>
+        <h1>128 强真随机猜拳大赛</h1>
+        <span class="badge-seal">零伪随机 · 纯本地物理噪声</span>
       </div>
-      <p class="subtitle">内含 100 支七等灵签 · 每次抽签直接消耗本地物理噪声比特（无任何远程接口，绝不调用 Math.random / CSPRNG）</p>
+      <p class="subtitle">从 128 位角色中挑选你的本命选手 · 7 轮单败淘汰制 · 每次石头剪刀布均由真实物理噪声无偏决出</p>
     </header>
 
     <!-- Local-Only True Physical Random Source Selector -->
@@ -1303,364 +1205,404 @@
         </button>
       </div>
 
-      <!-- Live Hardware Monitor Strip -->
       <div class="monitor-strip">
         <div class="monitor-left">
           <video id="camVideo" class="cam-preview" autoplay playsinline muted></video>
-          <span id="monitorText">纯本地离线模式：实时测量 CPU 指令周期与时钟跳变的物理抖动，经冯·诺依曼去偏与 7-bit 拒绝采样无偏抽取百签。</span>
+          <span id="monitorText">纯本地离线模式：每次出拳消耗 2-bit 物理噪声（拒绝丢弃 11），严格保证 ✊/✌️/🖐️ 各 1/3 概率。</span>
         </div>
 
         <div class="meter-wrap" id="meterWrap">
           <span id="meterLabel">实时噪声</span>
           <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
         </div>
+
+        <span class="entropy-counter" id="entropyCounter">累计物理位：0 bit</span>
       </div>
     </section>
 
-    <!-- Main Draw Stage -->
-    <section class="stage-card" aria-live="polite">
-      <div class="lot-meta-bar" id="lotMetaBar">
-        <span class="lot-num-badge" id="lotNumBadge">签筒 · 共 100 支</span>
-        <span class="lot-rank-badge" id="lotRankBadge">七等吉凶</span>
+    <!-- PHASE 1: Character Selection (128 -> Pick 1) -->
+    <section class="panel" id="selectPanel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">第一步：从 128 位角色中挑选你的本命参赛者</h2>
+          <p class="panel-sub">8 大阵营共 128 名选手同台竞技，连胜 7 轮（1/128 概率）即可加冕总冠军</p>
+        </div>
+        <button type="button" class="btn-ghost accent" id="randomPickBtn">物理真随机帮我选角（7-bit）</button>
       </div>
 
-      <div class="fortune-emblem" id="fortuneEmblem">
-        <span class="emblem-char" id="emblemChar">灵签</span>
-        <span class="emblem-sub" id="emblemSub">待启</span>
-      </div>
-
-      <p class="result-message" id="resultMessage">点击下方按钮，从百签筒中抽取一签</p>
-
-      <div class="lot-detail" id="lotDetail">
-        <p class="lot-poem" id="lotPoem"></p>
-        <p class="lot-desc" id="lotDesc"></p>
-        <div class="lot-advice">
-          <span class="advice-pill yi"><strong>宜</strong> <span id="lotYi"></span></span>
-          <span class="advice-pill ji"><strong>忌</strong> <span id="lotJi"></span></span>
+      <div class="selected-banner" id="selectedBanner">
+        <div class="selected-info">
+          <div class="selected-avatar" id="selectedAvatar">❓</div>
+          <div>
+            <div class="selected-name-row">
+              <span class="selected-name" id="selectedName">尚未选择角色</span>
+              <span class="badge-seal" id="selectedFactionBadge" style="display:none;"></span>
+            </div>
+            <p class="selected-bio" id="selectedBio">点击下方任意角色卡片，或点击右上角让本地物理噪声为你挑选 1 位参赛者</p>
+          </div>
+        </div>
+        <div class="selected-actions">
+          <button type="button" class="btn-ghost" id="shuffleBracketBtn" title="使用物理真随机打乱首轮 128 人签表">真随机洗牌签表</button>
+          <button type="button" class="btn-primary" id="startTournamentBtn" disabled>锁定角色 · 直接开打 128 进 64</button>
         </div>
       </div>
 
-      <p class="trace-line" id="traceLine">严格模式：物理源不可用时直接报错，绝不偷偷降级为伪随机</p>
+      <p class="spotlight-trace" id="selectTrace" style="text-align:left;"></p>
 
-      <div class="actions">
-        <button type="button" class="btn-draw" id="drawBtn">抽一签</button>
-        <div class="secondary-actions">
-          <button type="button" class="btn-ghost" id="draw10Btn">连抽 10 次</button>
-          <button type="button" class="btn-ghost" id="draw100Btn">连抽 100 次</button>
-          <button type="button" class="btn-ghost accent" id="catalogBtn">查看百签签谱（0/100）</button>
-          <button type="button" class="btn-ghost danger" id="resetBtn">重置统计</button>
+      <div class="filter-toolbar">
+        <div class="search-row">
+          <input type="text" class="search-input" id="rosterSearch" placeholder="搜索角色名、编号或个性标签..." />
+          <span class="panel-sub" id="rosterCountLabel">显示 128 / 128 位角色</span>
         </div>
-        <span class="shortcut-hint">提示：按 <kbd>Space</kbd> 空格键可快速抽签；点击下方历史记录可回看签文</span>
+        <div class="faction-pills" id="factionPills"></div>
       </div>
+
+      <div class="roster-grid" id="rosterGrid"></div>
     </section>
 
-    <!-- 3-Group Macro Summary: 吉 / 平 / 凶 -->
-    <section class="stats-grid" aria-label="吉平凶统计">
-      <article class="stat-card good">
-        <div class="stat-header">
-          <div class="stat-title">
-            <span class="stat-tag">吉</span>
-            <span>吉签（大/中/小吉）</span>
-          </div>
-          <span class="stat-streak" id="goodStreak">最长连吉 0 次</span>
+    <!-- PHASE 2: Tournament Arena -->
+    <section class="panel hidden" id="arenaPanel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title" id="arenaTitle">128 进 64</h2>
+          <p class="panel-sub" id="arenaSub">逐轮对决，每轮结算本轮所有猜拳结果与物理随机统计</p>
         </div>
-        <div class="stat-metrics">
-          <div class="metric-block">
-            <span class="metric-label">出现次数（43 支）</span>
-            <div class="metric-value"><span id="goodCount">0</span><span class="metric-unit">次</span></div>
-          </div>
-          <div class="metric-block" style="text-align: right;">
-            <span class="metric-label">期望 43.00%</span>
-            <div class="metric-value freq" id="goodFreq">0.00%</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="stat-card neutral">
-        <div class="stat-header">
-          <div class="stat-title">
-            <span class="stat-tag">平</span>
-            <span>平签（中平）</span>
-          </div>
-          <span class="stat-streak" id="pingStreak">最长连平 0 次</span>
-        </div>
-        <div class="stat-metrics">
-          <div class="metric-block">
-            <span class="metric-label">出现次数（14 支）</span>
-            <div class="metric-value"><span id="pingCount">0</span><span class="metric-unit">次</span></div>
-          </div>
-          <div class="metric-block" style="text-align: right;">
-            <span class="metric-label">期望 14.00%</span>
-            <div class="metric-value freq" id="pingFreq">0.00%</div>
-          </div>
-        </div>
-      </article>
-
-      <article class="stat-card bad">
-        <div class="stat-header">
-          <div class="stat-title">
-            <span class="stat-tag">凶</span>
-            <span>凶签（小/中/大凶）</span>
-          </div>
-          <span class="stat-streak" id="badStreak">最长连凶 0 次</span>
-        </div>
-        <div class="stat-metrics">
-          <div class="metric-block">
-            <span class="metric-label">出现次数（43 支）</span>
-            <div class="metric-value"><span id="badCount">0</span><span class="metric-unit">次</span></div>
-          </div>
-          <div class="metric-block" style="text-align: right;">
-            <span class="metric-label">期望 43.00%</span>
-            <div class="metric-value freq" id="badFreq">0.00%</div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- 7-Tier Breakdown, Ratio Bar, Convergence Chart & Recent History -->
-    <section class="panel-card">
-      <div class="panel-top">
-        <span class="panel-title">七等签分布与收敛曲线</span>
-        <div class="summary-meta">
-          <span>累计抽签：<strong id="totalCount">0</strong> 次</span>
-          <span>已集齐：<strong id="uniqueCount">0</strong> / 100 支</span>
-          <span id="currentStreakText">当前连续：-</span>
-          <span id="chiSquareText">卡方检验：需 ≥15 次</span>
+        <div class="selected-actions">
+          <button type="button" class="btn-ghost" id="rematchSameBtn">同角色再战一届</button>
+          <button type="button" class="btn-ghost danger" id="reselectBtn">重新选角</button>
         </div>
       </div>
 
-      <!-- 7-tier breakdown grid -->
-      <div class="tier-grid" id="tierGrid"></div>
+      <!-- 7-Round Stepper -->
+      <div class="stepper" id="stepper"></div>
 
-      <div class="ratio-wrap">
-        <div class="ratio-track empty" id="ratioTrack">
-          <div class="ratio-seg ratio-good" id="ratioGood"></div>
-          <div class="ratio-seg ratio-ping" id="ratioPing"></div>
-          <div class="ratio-seg ratio-bad" id="ratioBad"></div>
+      <!-- Player Spotlight / Next Round Action -->
+      <div class="spotlight-card" id="spotlightCard">
+        <span class="spotlight-kicker" id="spotlightKicker">你的本命对阵</span>
+        <div class="duel-stage" id="duelStage"></div>
+        <p class="spotlight-msg" id="spotlightMsg"></p>
+        <p class="next-preview hidden" id="nextPreview"></p>
+        <p class="spotlight-trace" id="spotlightTrace"></p>
+
+        <div class="progress-wrap" id="progressWrap">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="progress-label" id="progressLabel">正在采集物理噪声...</span>
         </div>
-        <div class="ratio-midline"></div>
-        <span class="ratio-midlabel">理论期望：吉 43% · 平 14% · 凶 43%</span>
+
+        <div class="arena-actions">
+          <button type="button" class="btn-primary" id="runRoundBtn">开始 128 进 64（64 场）</button>
+          <button type="button" class="btn-ghost accent hidden" id="autoRunBtn">自动逐轮打至冠军</button>
+        </div>
       </div>
 
-      <div class="chart-box">
-        <canvas id="freqChart"></canvas>
-        <div class="chart-empty" id="chartEmpty">抽签后将在此绘制「吉 / 平 / 凶」频率随抽签次数的收敛曲线</div>
+      <!-- Round Settlement Summary -->
+      <div id="settlementSection" style="display:none; flex-direction:column; gap:14px;">
+        <div class="panel-head">
+          <span class="panel-title" style="font-size:1rem;" id="settlementTitle">第 1 轮结算报告</span>
+          <span class="panel-sub" id="settlementMeta"></span>
+        </div>
+
+        <div class="settlement-grid" id="settlementGrid"></div>
+
+        <div class="rps-bar-wrap">
+          <div class="rps-legend" id="rpsLegend"></div>
+          <div class="rps-track">
+            <div class="rps-seg-rock" id="barRock" style="width:33.33%"></div>
+            <div class="rps-seg-scissors" id="barScissors" style="width:33.33%"></div>
+            <div class="rps-seg-paper" id="barPaper" style="width:33.34%"></div>
+          </div>
+        </div>
+
+        <div class="match-controls">
+          <div class="match-filters" id="matchFilters"></div>
+          <input type="text" class="search-input" id="matchSearch" placeholder="按角色名筛选本轮对局..." style="max-width:240px; flex:0 1 240px;" />
+        </div>
+
+        <div class="match-list" id="matchList"></div>
       </div>
 
-      <div>
-        <div class="panel-top" style="margin-bottom: 10px;">
-          <span class="panel-title" style="font-size: 0.86rem;">最近抽签记录（最多展示 40 条，点击可查看签文）</span>
-          <span class="shortcut-hint">右侧为最新结果</span>
+      <!-- Champion Road & Overall Stats (Shown once Champion is crowned) -->
+      <div id="championSummary" style="display:none; flex-direction:column; gap:14px; padding-top:6px; border-top:1px dashed var(--border);">
+        <div class="panel-head">
+          <span class="panel-title" style="font-size:1rem;" id="championRoadTitle">🏆 冠军夺冠之路（7 战全胜）</span>
+          <span class="panel-sub" id="overallChiText"></span>
         </div>
-        <div class="history-list" id="historyList">
-          <span class="history-empty">暂无抽签记录</span>
-        </div>
+        <div class="road-list" id="championRoadList"></div>
       </div>
     </section>
 
     <!-- Physical Principle Explanation -->
     <details class="algo-info">
-      <summary>纯本地真随机原理 &amp; 百签无偏抽样说明</summary>
+      <summary>纯本地真随机猜拳原理（零伪随机 · 零远程接口）</summary>
       <div class="algo-list">
         <div class="guarantee-box">
-          <strong>零伪随机 + 零远程接口承诺：</strong>本页面已移除所有外部网络请求（无远程随机数 API、无代理接口、无第三方资源），且代码中<strong>完全不存在</strong> <code>Math.random()</code>、<code>crypto.getRandomValues()</code> 或哈希拉伸算法。每一次抽签均消耗全新且仅用一次的本地物理测量噪声；若当前物理源静音或不可用，系统会明确报错，绝不偷偷回退伪随机。
+          <strong>零伪随机 + 零远程接口承诺：</strong>本页面完全运行在本地浏览器中，不发起任何外部网络请求，且代码中<strong>完全不存在</strong> <code>Math.random()</code>、<code>crypto.getRandomValues()</code> 或任何伪随机扩展。每一位选手的每一次出拳都直接消耗全新、一次性的本地物理测量比特。
         </div>
         <div class="algo-item">
-          <strong>1. 百签无偏映射（7-bit 拒绝采样，消除模偏置）：</strong>
-          签筒共 100 支签（大吉 10 支、中吉 15 支、小吉 18 支、平签 14 支、小凶 18 支、中凶 15 支、大凶 10 支）。由于 100 不是 2 的幂，直接取模 <code>% 100</code> 会导致前 28 支签概率偏高。本页面每次实时采集 7 个无偏物理比特（整数 <code>0～127</code>），若落入 <code>100～127</code> 则直接丢弃并重新采集全新物理比特，严格保证 100 支签每一支概率完全精确为 <code>1.00%</code>。
+          <strong>1. 石头/剪刀/布的无偏映射（2-bit 拒绝采样）：</strong>
+          3 种手势无法被 2 的幂整除，直接取模会产生偏置。系统每次为单次出拳实时采集 2 个经冯·诺依曼去偏的物理比特：<code>00→✊石头</code>、<code>01→✌️剪刀</code>、<code>10→🖐️布</code>；若采到 <code>11</code> 则立即丢弃并重新采集全新物理比特，严格保证三拳概率精确为 <code>1/3</code>。平局时双方重新消耗全新物理比特加赛，直至分出胜负。
         </div>
         <div class="algo-item">
-          <strong>2. CPU 物理时钟抖动（默认 · 纯离线零权限）：</strong>
-          借鉴 NIST SP 800-90B 的 CPU Jitter 原理，利用硅片热噪声、供电微波动、缓存与硬件中断引起的指令执行时间物理抖动，采集时钟跳变间隔计数的最低位并通过<strong>冯·诺依曼去偏</strong>（<code>01→0</code>、<code>10→1</code>，丢弃 <code>00/11</code>）输出纯物理无偏随机位。
+          <strong>2. 128 强单败淘汰赛制：</strong>
+          共 7 轮（128→64→32→16→8→4→2→1），合计 127 场对决。每一轮完整结算晋级/淘汰名单、平局拉锯统计与三拳分布；即使你的本命角色中途出局，也可继续观战后续轮次直至决出最终总冠军。
         </div>
         <div class="algo-item">
-          <strong>3. 摄像头光子散粒噪声（本地 CMOS 传感器）：</strong>
-          光子抵达 CMOS 感光单元服从量子泊松分布，叠加热暗电流噪声，即便对准静止桌面或遮挡镜头，相邻两帧像素仍存在微观物理涨落。页面仅在本地内存提取帧间差分最低位并经冯·诺依曼去偏，画面绝不保存或上传（需在 <code>localhost</code> 或 <code>HTTPS</code> 安全上下文下启用）。
-        </div>
-        <div class="algo-item">
-          <strong>4. 麦克风热噪声与环境声学噪声（本地 ADC 底噪）：</strong>
-          关闭降噪与自动增益后直接采样音频 ADC 电路热噪声与空气声学微扰，经一阶差分消除直流偏置与低频规律波，再用冯·诺依曼去偏提取无偏物理位，批量抽签时保证同一物理采样帧绝不重复使用。
+          <strong>3. 三种本地物理随机源：</strong>
+          默认使用 <strong>CPU 时钟抖动</strong>（纯离线零权限）；在 <code>HTTPS</code>（如 GitHub Pages）或 <code>localhost</code> 环境下，还可切换至本地 <strong>摄像头 CMOS 光子散粒噪声</strong> 或 <strong>麦克风电路/声学热噪声</strong>（仅在本地内存采样，不保存不上传）。
         </div>
       </div>
     </details>
   </main>
 
-  <!-- 100-Fortune Catalog Modal -->
-  <div class="modal-backdrop" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <span class="modal-title" id="catalogModalTitle">百签签谱（共 100 支）</span>
-        <button type="button" class="modal-close" id="closeCatalogBtn" aria-label="关闭签谱">×</button>
-      </div>
-      <div class="modal-filters" id="catalogFilters"></div>
-      <div class="modal-body" id="catalogBody"></div>
-    </div>
-  </div>
-
   <script>
     (() => {
       // ============================================================
       // ZERO-PRNG & ZERO-NETWORK GUARANTEE:
-      // - No fetch(), XMLHttpRequest, WebSocket, or remote endpoints.
+      // - No fetch(), XMLHttpRequest, WebSocket, or remote APIs.
       // - No Math.random(), crypto.getRandomValues(), or PRNG expansion.
-      // - Every single draw consumes fresh, one-time-use local physical bits
-      //   with unbiased 7-bit rejection sampling over 100 distinct fortunes.
+      // - Every Rock-Paper-Scissors throw uses unbiased 2-bit physical
+      //   rejection sampling (00=Rock, 01=Scissors, 10=Paper, 11=reject).
       // ============================================================
 
-      const STORAGE_KEY = "true_random_fortune_100_local_v1";
-
-      const TIERS = [
-        { key: "daji",       label: "大吉", rank: "上上签", group: "good",    expectedCount: 10, color: "#b8251a" },
-        { key: "zhongji",    label: "中吉", rank: "上签",   group: "good",    expectedCount: 15, color: "#ce462a" },
-        { key: "xiaoji",     label: "小吉", rank: "中上签", group: "good",    expectedCount: 18, color: "#d6762c" },
-        { key: "ping",       label: "平签", rank: "中平签", group: "neutral", expectedCount: 14, color: "#8f7236" },
-        { key: "xiaoxiong",  label: "小凶", rank: "中下签", group: "bad",     expectedCount: 18, color: "#546e85" },
-        { key: "zhongxiong", label: "中凶", rank: "下签",   group: "bad",     expectedCount: 15, color: "#33485e" },
-        { key: "daxiong",    label: "大凶", rank: "下下签", group: "bad",     expectedCount: 10, color: "#1f2b38" }
+      const MOVES = [
+        { id: 0, name: "石头", emoji: "✊", bits: "00" },
+        { id: 1, name: "剪刀", emoji: "✌️", bits: "01" },
+        { id: 2, name: "布",   emoji: "🖐️", bits: "10" }
       ];
 
-      const TIER_MAP = Object.fromEntries(TIERS.map(t => [t.key, t]));
-
-      // 100 distinct fortunes interleaved naturally across 01..100:
-      // Exact counts: daji(10), zhongji(15), xiaoji(18), ping(14), xiaoxiong(18), zhongxiong(15), daxiong(10)
-      const FORTUNES = [
-        { id: 1,  tier: "daji",       title: "旭日东升", poem: "晓日初升照碧穹，长风破浪势如虹。", desc: "天时地利齐聚，久蓄之力迎来突破，宜果断展开重要计划。", yi: "签约、启程、开新局", ji: "优柔寡断" },
-        { id: 2,  tier: "xiaoji",     title: "春风拂柳", poem: "轻风拂柳绿初成，缓步青溪听鸟鸣。", desc: "事态舒缓向好，不必急于求成，顺着节奏推进自有所得。", yi: "沟通、修整、会友", ji: "急躁冒进" },
-        { id: 3,  tier: "ping",       title: "水镜无波", poem: "古井澄明照碧天，无风无浪自安然。", desc: "局势平稳无大起伏，守成优于折腾，适合沉心打牢基础。", yi: "复盘、整理、静读", ji: "盲目变动" },
-        { id: 4,  tier: "xiaoxiong",  title: "薄雾遮山", poem: "山腰薄雾锁幽径，行客须防踏错程。", desc: "眼下信息尚不明朗，轻率做决定易生偏差，宜先观察核实。", yi: "核查细节、慢决策", ji: "轻信传言" },
-        { id: 5,  tier: "zhongji",    title: "顺水行舟", poem: "一帆风正水波平，千里江程半日轻。", desc: "阻力渐消、助力显现，先前铺垫的事情将顺势进入快车道。", yi: "协作、推进项目", ji: "半途分心" },
-        { id: 6,  tier: "zhongxiong", title: "逆风执炬", poem: "迎风持火焰难安，暂避寒宵再整鞍。", desc: "当下逆风阻力偏大，硬碰硬徒耗心力，不如暂缓锋芒另觅时机。", yi: "止损、蓄力、反思", ji: "意气争执" },
-        { id: 7,  tier: "xiaoji",     title: "疏雨润苗", poem: "细雨无声落晚田，新苗暗长待丰年。", desc: "收获虽不张扬，但点滴积累正在生根，坚持小步快跑最见效。", yi: "学习、储蓄、坚持", ji: "好高骛远" },
-        { id: 8,  tier: "daji",       title: "青云直上", poem: "扶摇直上九重霄，万里晴空任逍遥。", desc: "贵人赏识与自身实力交汇，学业事业皆有望迈上崭新台阶。", yi: "竞聘、发表、表白", ji: "妄自菲薄" },
-        { id: 9,  tier: "xiaoxiong",  title: "石径生苔", poem: "幽林曲径湿苔生，举步留心莫急行。", desc: "容易在熟悉环节出现小疏漏，放慢速度逐项检查即可化险。", yi: "备份、校对、慎行", ji: "粗心大意" },
-        { id: 10, tier: "zhongji",    title: "枯木逢春", poem: "莫道寒枝久未荣，东君一到百花明。", desc: "停滞已久的事务重现转机，旧思路换个角度便能焕发新生。", yi: "重启旧事、修补关系", ji: "固守悲观" },
-
-        { id: 11, tier: "daxiong",    title: "暗礁潜伏", poem: "平湖深处暗礁横，莫趁孤舟夜半行。", desc: "表面看似平静，实则暗藏较大风险，重大投入与承诺务必暂缓。", yi: "保守防守、多方求证", ji: "重仓冒险、草率签约" },
-        { id: 12, tier: "ping",       title: "檐下听雨", poem: "竹外潇潇雨未休，且烹清茗看云流。", desc: "外界节拍略慢，强求难有进展，不如趁此时机休养生息。", yi: "独处、规划、休养", ji: "焦虑内耗" },
-        { id: 13, tier: "xiaoji",     title: "柳暗花明", poem: "山重水复意迟疑，转过溪桥见艳姿。", desc: "卡壳之处将现小巧突破口，多问一句或换一条路就会豁然开朗。", yi: "请教他人、换位思考", ji: "钻牛角尖" },
-        { id: 14, tier: "zhongxiong", title: "断弦难续", poem: "玉轸轻弹忽断弦，须停旧曲换新篇。", desc: "某个勉强维持的方案难以为继，承认局限并及时调整更为明智。", yi: "精简目标、及时换轨", ji: "死磕到底" },
-        { id: 15, tier: "zhongji",    title: "锦鲤跃波", poem: "春潭水暖锦鳞惊，一跃龙门万里晴。", desc: "竞争或考核中表现亮眼，平时积累的功夫此刻恰好派上用场。", yi: "考试、面试、路演", ji: "临阵退缩" },
-        { id: 16, tier: "xiaoxiong",  title: "微霜沾衣", poem: "秋深露重染青衫，早晚添衣莫自寒。", desc: "精力与状态略有透支，情绪易受琐事牵动，先照顾好作息。", yi: "早睡、减负、保暖", ji: "熬夜硬撑" },
-        { id: 17, tier: "ping",       title: "中流自在", poem: "不争潮头不落帆，从容稳渡旧江南。", desc: "不偏不倚即为上策，按部就班完成分内之事即可保今日安稳。", yi: "履约、守时、平淡生活", ji: "贪多求快" },
-        { id: 18, tier: "daji",       title: "鹏程万里", poem: "大鹏展翼越沧溟，四海风来助尔行。", desc: "格局打开、视野辽阔，适合做长远布局与跨领域拓展。", yi: "远行、立项、拓展人脉", ji: "画地为牢" },
-        { id: 19, tier: "xiaoji",     title: "拾阶而上", poem: "千级青阶步步登，回头已见白云层。", desc: "虽无一步登天之奇，却有脚踏实地之稳，每一份努力都算数。", yi: "拆解任务、持续打卡", ji: "急功近利" },
-        { id: 20, tier: "zhongxiong", title: "孤灯摇影", poem: "寒窗独坐夜沉沉，风动残灯意未宁。", desc: "易感孤立或思路受阻，不宜独自硬扛，主动寻求外援更佳。", yi: "倾诉、求助、暂停决策", ji: "闭门造车" },
-
-        { id: 21, tier: "zhongji",    title: "芝兰满室", poem: "幽谷芝兰暗送香，知音不约自登堂。", desc: "人际磁场合拍，易遇志同道合之士或收到意料之外的善意回应。", yi: "社交、团队合作、拜访", ji: "冷漠拒人" },
-        { id: 22, tier: "xiaoxiong",  title: "歧路徘徊", poem: "三岔古道草萋萋，左右难分日已西。", desc: "选项过多反而分散精力，与其面面俱到，不如先舍去次要项。", yi: "做减法、列优先级", ji: "摇摆反复" },
-        { id: 23, tier: "daxiong",    title: "覆水难收", poem: "一语失言波浪起，倾盆既落岂堪追。", desc: "言行稍有不慎便易酿成误会或损失，开口与落笔前务必三思。", yi: "谨言慎行、冷静延时", ji: "冲动发言、情绪化处理" },
-        { id: 24, tier: "xiaoji",     title: "晴窗见雀", poem: "晨光透纸雀声喧，小小欢欣落案前。", desc: "日常生活有意外小确幸，微小的好消息能提振一整天的心情。", yi: "散步、整理桌面、联络旧友", ji: "吹毛求疵" },
-        { id: 25, tier: "ping",       title: "守拙藏锋", poem: "宝剑归鞘莫轻鸣，静待霜天试玉锋。", desc: "锋芒暂敛更为稳妥，低调做事比高调表态更容易赢得信任。", yi: "闷声打磨、保持低调", ji: "炫耀张扬" },
-        { id: 26, tier: "zhongji",    title: "金秋硕果", poem: "春耕夏耨未曾闲，今日满筐稻谷香。", desc: "前期投入迎来实在回报，财务、成果或口碑皆有可见进账。", yi: "验收、结算、展示成果", ji: "铺张浪费" },
-        { id: 27, tier: "xiaoxiong",  title: "云遮明月", poem: "冰轮暂被浮云掩，莫怪清光未满楼。", desc: "成果暂时被遮蔽或延迟兑现，并非没有价值，耐心等云散即可。", yi: "沉住气、继续完善", ji: "自我怀疑" },
-        { id: 28, tier: "zhongxiong", title: "舟滞浅滩", poem: "潮落江平浅水横，孤帆欲进力难成。", desc: "客观条件尚未成熟，外部配合度不高，强推只会陷入僵局。", yi: "等待时机、清理障碍", ji: "勉强催促" },
-        { id: 29, tier: "daji",       title: "花开并蒂", poem: "一枝双蕊映朝霞，和气生辉满万家。", desc: "合作与感情双双升温，彼此默契十足，携手共进事半功倍。", yi: "合作签约、约会、团聚", ji: "猜忌试探" },
-        { id: 30, tier: "xiaoji",     title: "清泉洗心", poem: "山间石涧水清凉，涤尽尘埃意自彰。", desc: "困惑之事逐渐理出头绪，心境明朗后，执行力也随之回升。", yi: "断舍离、写总结、运动", ji: "纠结旧账" },
-
-        { id: 31, tier: "ping",       title: "耕云种月", poem: "日出而作日入息，自守清欢不问奇。", desc: "平淡之中自有节律，专注眼前小事反而能避开不必要的风波。", yi: "规律作息、专心手头事", ji: "攀比焦虑" },
-        { id: 32, tier: "xiaoxiong",  title: "风卷残叶", poem: "忽来阵雨打梧桐，满院秋声乱眼瞳。", desc: "计划易被突发琐事打断，提前预留缓冲时间可避免手忙脚乱。", yi: "留余量、弹性安排", ji: "把日程排得太满" },
-        { id: 33, tier: "zhongji",    title: "得道多助", poem: "心怀坦荡行大道，四面清风送好音。", desc: "真诚与专业为你赢得口碑，关键时刻自有人愿意搭把手。", yi: "公开透明、分享经验", ji: "耍小聪明" },
-        { id: 34, tier: "daxiong",    title: "山雨欲来", poem: "黑云压城雷隐隐，急收帆索入港湾。", desc: "潜在矛盾或系统性隐患临近爆发，切忌心存侥幸，立刻做风控。", yi: "排查隐患、应急预案", ji: "放任不管、盲目乐观" },
-        { id: 35, tier: "xiaoji",     title: "竹影清风", poem: "窗前修竹影婆娑，静里偷闲兴味多。", desc: "琐事减少、氛围轻松，适合处理创意类、审美类或文字类工作。", yi: "创作、设计、泡茶放松", ji: "过度紧绷" },
-        { id: 36, tier: "zhongxiong", title: "雾失楼台", poem: "远岸烟迷失旧津，频频问路误晨昏。", desc: "方向感模糊，容易在错误目标上消耗精力，须先重新校准北极星。", yi: "重新对齐目标、请教行家", ji: "盲目加码" },
-        { id: 37, tier: "ping",       title: "棋局未定", poem: "黑白交错落楸枰，胜负犹须看后程。", desc: "局势尚在中盘胶着，过早断言成败都失之偏颇，稳扎稳打即可。", yi: "保持耐心、稳健落子", ji: "提前开香槟或泄气" },
-        { id: 38, tier: "zhongji",    title: "云开见日", poem: "连朝阴晦忽开颜，万丈金光照旧山。", desc: "困扰多时的误会或难题迎来澄清，心情与局面一同转晴。", yi: "化解矛盾、推进审批", ji: "翻旧账" },
-        { id: 39, tier: "xiaoxiong",  title: "履冰而行", poem: "春江初解薄冰浮，莫倚轻身竞上游。", desc: "看似机会诱人，实则基础仍薄，小额试水可行，切忌孤注一掷。", yi: "小步验证、控制成本", ji: "贪大求全" },
-        { id: 40, tier: "daji",       title: "天降甘霖", poem: "久旱逢霖润沃田，千山万壑尽欢颜。", desc: "恰逢最需要的资源、灵感或机会从天而降，解燃眉之急。", yi: "把握机会、乘胜追击", ji: "迟疑错失" },
-
-        { id: 41, tier: "xiaoji",     title: "书窗灯暖", poem: "一盏孤灯映古卷，潜心悟得句中玄。", desc: "学习与领悟力在线，困扰已久的知识难点或技术问题易得解。", yi: "钻研、攻克难题、考证", ji: "浅尝辄止" },
-        { id: 42, tier: "zhongxiong", title: "破釜缺粮", poem: "孤军深入乏辎重，莫忘归途留后门。", desc: "资源与准备尚不充分，此时贸然扩张会拉断后勤，先补齐短板。", yi: "盘点资源、削减开支", ji: "透支信用、超负荷承诺" },
-        { id: 43, tier: "ping",       title: "闲云出岫", poem: "白云无意出苍岑，去住随缘不系心。", desc: "凡事随缘不执着，放下过高预期反而能体会到自在与从容。", yi: "放空、微调节奏", ji: "强求完美" },
-        { id: 44, tier: "xiaoxiong",  title: "曲径通幽", poem: "直路难通绕远峰，费些脚力始相逢。", desc: "事情不会一步到位，需要多绕一点弯路，但只要不放弃仍可抵达。", yi: "准备备选方案、耐心跟进", ji: "轻易放弃" },
-        { id: 45, tier: "zhongji",    title: "良马识途", poem: "骏马轻嘶认旧关，风尘不误早还山。", desc: "过往经验发挥关键作用，凭借专业直觉能够做出精准判断。", yi: "复盘经验、主导决策", ji: "轻视老办法" },
-        { id: 46, tier: "daxiong",    title: "雪上加霜", poem: "朔风凛冽雪纷纷，更恐寒冰裂石纹。", desc: "多重压力容易叠加出现，切莫再主动揽事，首要任务是稳住底线。", yi: "果断减压、求助专业人士", ji: "雪中添乱、硬撑到底" },
-        { id: 47, tier: "xiaoji",     title: "花径迎客", poem: "扫尽苔痕开竹扉，故人带笑踏春归。", desc: "久未联系的朋友或旧客户可能带来好消息，适合主动问候。", yi: "维系老关系、发条问候", ji: "嫌麻烦懒得回应" },
-        { id: 48, tier: "ping",       title: "半山观海", poem: "行至半山暂驻足，潮声远近入双目。", desc: "正处于阶段过渡期，抬头看路比低头狂奔更重要。", yi: "中期评估、校准方向", ji: "盲目加速" },
-        { id: 49, tier: "zhongxiong", title: "杯弓蛇影", poem: "心疑暗影作蛟龙，未见风波已自惊。", desc: "不少担忧源于过度脑补，把猜测写下来逐条核实便能减少内耗。", yi: "摆事实、问清楚", ji: "胡思乱想、自我吓唬" },
-        { id: 50, tier: "daji",       title: "万象更新", poem: "爆竹声中旧岁辞，东风吹暖百花枝。", desc: "旧包袱彻底卸下，新阶段全面开启，是辞旧迎新的绝佳节点。", yi: "乔迁、换新计划、开启新习惯", ji: "沉溺过去" },
-
-        { id: 51, tier: "xiaoxiong",  title: "蝉噪林静", poem: "炎夏繁声扰午眠，须寻幽处定心弦。", desc: "外界杂音与他人意见过多，容易动摇判断，屏蔽干扰方能专心。", yi: "减少刷消息、独立思考", ji: "人云亦云" },
-        { id: 52, tier: "zhongji",    title: "点石成金", poem: "巧思一动焕新颜，寻常瓦砾亦生光。", desc: "创意灵感迸发，能从不起眼的资源里挖出意想不到的高价值。", yi: "头脑风暴、优化方案", ji: "墨守成规" },
-        { id: 53, tier: "xiaoji",     title: "轻舟过峡", poem: "两岸青山夹急湍，掌舵稳行自坦然。", desc: "虽有一点小紧张，但凭你的把握完全可以平稳通过，无需多虑。", yi: "冷静应对、按流程执行", ji: "临场慌乱" },
-        { id: 54, tier: "zhongxiong", title: "镜花水月", poem: "水中明月镜中花，莫把虚光当实华。", desc: "眼前的诱人承诺或高回报画饼多半水分偏大，谨防落入虚幻期待。", yi: "看清条款、落袋为安", ji: "轻信空头支票" },
-        { id: 55, tier: "ping",       title: "细水长流", poem: "不求骤雨满池塘，只愿清泉日夜长。", desc: "稳定且可持续的小节奏比爆发式冲刺更适合当下。", yi: "长期主义、稳健理财", ji: "三分钟热度" },
-        { id: 56, tier: "daxiong",    title: "逆水行舟", poem: "百丈急滩水势凶，孤舟力尽恐难通。", desc: "当前阻力与成本远超预期，继续硬推可能事倍功半甚至受损。", yi: "果断撤退、换赛道思考", ji: "赌气硬刚" },
-        { id: 57, tier: "zhongji",    title: "喜鹊登枝", poem: "早梅枝上鹊声频，定有佳音报主人。", desc: "等待中的回复、审批或物流有望传来好消息，保持手机畅通。", yi: "跟进进度、保持联络", ji: "消极避世" },
-        { id: 58, tier: "xiaoxiong",  title: "寒鸦栖树", poem: "暮色苍茫倦鸟归，休将余力耗斜晖。", desc: "状态进入低谷时段，效率不高时不必强迫产出，养精蓄锐更好。", yi: "休息、泡脚、听音乐", ji: "深夜做重大决定" },
-        { id: 59, tier: "xiaoji",     title: "微风送爽", poem: "炎暑初消晚风清，漫步长堤暑气平。", desc: "先前让人心烦的小压力开始消退，身心逐步恢复轻盈。", yi: "户外活动、轻度运动", ji: "记恨琐事" },
-        { id: 60, tier: "ping",       title: "白驹过隙", poem: "光阴似箭悄然驰，珍惜眼前莫叹迟。", desc: "时间流逝快而平顺，挑一件最值得做的事认真完成便不虚此日。", yi: "专注要事、减少拖延", ji: "虚度光阴" },
-
-        { id: 61, tier: "daji",       title: "鸿运当头", poem: "紫气东来绕画楼，满盘皆活任君筹。", desc: "好运气与好状态双重加持，敢想敢试往往能收获超预期惊喜。", yi: "主动出击、争取机会", ji: "畏首畏尾" },
-        { id: 62, tier: "zhongxiong", title: "草木皆兵", poem: "夜深风动草萧萧，误认群山尽铁骑。", desc: "神经绷得太紧，容易把小事放大，先深呼吸区分事实与情绪。", yi: "放松身心、客观记录", ji: "反应过度" },
-        { id: 63, tier: "xiaoji",     title: "新燕衔泥", poem: "双燕衔泥筑旧巢，勤劳终换满庭娇。", desc: "适合打理居所、搭建新体系或细心经营感情，勤勉自有回响。", yi: "整理家居、悉心经营", ji: "懒散应付" },
-        { id: 64, tier: "xiaoxiong",  title: "舟摇浪急", poem: "风起平江浪拍舷，扶稳栏杆待雨停。", desc: "短期波动略大，价格、情绪或进度都可能反复，切忌追涨杀跌。", yi: "稳住心态、静观其变", ji: "频繁折腾" },
-        { id: 65, tier: "zhongji",    title: "如鱼得水", poem: "潜龙入海鱼归渊，施展平生不费弦。", desc: "身处契合自身优势的环境，发挥游刃有余，易获他人赞许。", yi: "发挥所长、承担核心任务", ji: "妄图迎合所有人" },
-        { id: 66, tier: "daxiong",    title: "屋漏偏逢", poem: "旧瓦未修夜雨频，速撑梁柱护家门。", desc: "旧隐患未清又逢新状况，务必分清轻重缓急，先保核心再修边角。", yi: "先救火保底、逐一拆解", ji: "自乱阵脚" },
-        { id: 67, tier: "ping",       title: "古琴独韵", poem: "一曲高山流水意，自弹自听亦从容。", desc: "独立完成任务比多人拉扯更顺心，守好自己的边界与节奏。", yi: "独立作业、保持专注", ji: "过度依赖他人" },
-        { id: 68, tier: "xiaoji",     title: "杏林春暖", poem: "和风暖日照杏林，旧恙渐轻意自欣。", desc: "身心状态回暖，若此前有疲惫或小不适，调理之后恢复很快。", yi: "体检、调理饮食、拉伸", ji: "暴饮暴食" },
-        { id: 69, tier: "xiaoxiong",  title: "沙中淘金", poem: "百尺寒沙细细筛，费尽功夫始见财。", desc: "投入与产出比暂时偏低，需要付出较多耐心甄别真正有价值的部分。", yi: "精挑细选、保持耐心", ji: "偷工减料" },
-        { id: 70, tier: "zhongxiong", title: "风筝断线", poem: "高飞纸鸢忽离弦，须防失控落云边。", desc: "某些进展脱离掌控的苗头出现，尽快把关键节点拉回视线范围内。", yi: "收回权限、定期追踪", ji: "放任自流" },
-
-        { id: 71, tier: "zhongji",    title: "双喜临门", poem: "昨夜阶前报一喜，今朝檐下又闻歌。", desc: "两件原本独立的好事产生联动，带来加倍的成就感与愉悦。", yi: "庆祝分享、趁热打铁", ji: "得意忘形" },
-        { id: 72, tier: "daji",       title: "独占鳌头", poem: "千帆竞发浪淘沙，独领风骚冠群芳。", desc: "核心竞争力充分显现，在关键节点上脱颖而出，名利口碑兼收。", yi: "参赛、竞标、压轴亮相", ji: "傲慢轻敌" },
-        { id: 73, tier: "xiaoxiong",  title: "枯井无澜", poem: "汲水深泉绳略短，须添新索始堪求。", desc: "现有工具或方法略显吃力，死用力气不如先升级装备或补课。", yi: "更新工具、补充技能", ji: "蛮干硬磨" },
-        { id: 74, tier: "ping",       title: "山寺钟声", poem: "暮鼓晨钟醒世人，不慌不忙见本真。", desc: "提醒你回到初心，别被短期喧嚣带偏，按真正重要的事排先后。", yi: "冥想、写日记、明辨主次", ji: "随波逐流" },
-        { id: 75, tier: "xiaoji",     title: "月明风清", poem: "银盘高挂夜无云，清风徐来涤俗尘。", desc: "夜晚或静谧时段灵感尤佳，坦诚对话容易消除隔阂。", yi: "深度谈心、夜间思考", ji: "遮遮掩掩" },
-        { id: 76, tier: "zhongxiong", title: "画饼充饥", poem: "丹青虽好难果腹，务实方能济眼前。", desc: "停留在想象和口头规划太久了，缺少实际动作会让机会白白溜走。", yi: "立刻落地最小一步", ji: "空谈理论" },
-        { id: 77, tier: "daxiong",    title: "悬崖勒马", poem: "前途峭壁雾茫茫，急勒丝缰免堕伤。", desc: "某个错误方向已临近临界点，立刻叫停虽痛却能保住最大本金。", yi: "果断止损、回头是岸", ji: "执迷不悟、赌一把" },
-        { id: 78, tier: "zhongji",    title: "满载而归", poem: "轻舟早发暮归来，一路欢歌锦绣堆。", desc: "外出办事、差旅或探索新机会收获颇丰，不虚此行。", yi: "出差、拜访客户、采购", ji: "空手犹豫" },
-        { id: 79, tier: "xiaoxiong",  title: "露冷枫红", poem: "霜染寒林叶渐稀，莫贪远景忘归期。", desc: "外在热闹背后暗含收紧信号，玩乐或开销需适可而止。", yi: "节制预算、早做收尾", ji: "冲动消费" },
-        { id: 80, tier: "xiaoji",     title: "水到渠成", poem: "千日疏通终贯脉，清流自赴旧渠来。", desc: "无需刻意催促，条件正自然成熟，做好本分静候水到渠成。", yi: "稳步交付、信守承诺", ji: "拔苗助长" },
-
-        { id: 81, tier: "xiaoxiong",  title: "寒林落叶", poem: "秋风扫叶满阶凉，莫恋繁华早整装。", desc: "热度或助力略有回落，别再恋战旧红利，早点收缩战线更从容。", yi: "清理冗务、提前收尾", ji: "恋战拖延" },
-        { id: 82, tier: "zhongxiong", title: "泥足深陷", poem: "误入平滩湿软泥，越急挣扎陷越低。", desc: "陷入繁琐争执或低效事务中，越较劲越耗时，不如抽身冷处理。", yi: "跳出局部、冷静止争", ji: "斤斤计较" },
-        { id: 83, tier: "daji",       title: "福星高照", poem: "祥云瑞霭护华庭，百事称心诸事宁。", desc: "诸事顺遂少波折，不仅大事可成，日常细节也处处舒心。", yi: "聚会、决策、推进大事", ji: "杞人忧天" },
-        { id: 84, tier: "xiaoxiong",  title: "灯火阑珊", poem: "热闹散场微倦意，收拾心情待明朝。", desc: "高潮过后难免略有落差感，接纳短暂低落，整理好行囊再出发。", yi: "复盘收心、清淡饮食", ji: "过度怀旧" },
-        { id: 85, tier: "zhongji",    title: "珠联璧合", poem: "良玉精金巧作双，同心协力耀光芒。", desc: "互补型搭档能产生 1+1>2 的效果，别一个人包揽所有环节。", yi: "找互补伙伴、分工协作", ji: "单打独斗" },
-        { id: 86, tier: "daxiong",    title: "折戟沉沙", poem: "古渡风急折旧戈，休论胜败且养和。", desc: "某次尝试恐难如愿，承认失利并保存实力，远比强撑面子重要。", yi: "复盘教训、休养生息", ji: "死要面子、二次翻车" },
-        { id: 87, tier: "xiaoji",     title: "晨露微光", poem: "草尖朝露映微曦，一点清明胜万机。", desc: "清晨时段头脑最清醒，把最关键的小决定放在一早处理最稳妥。", yi: "早起办事、清单管理", ji: "拖到深夜" },
-        { id: 88, tier: "ping",       title: "松柏常青", poem: "不随桃李竞春红，岁晚犹存一脉青。", desc: "不追热点不盲从，守住长期可靠的底盘就是最大的底气。", yi: "维护核心资产、坚持原则", ji: "跟风追热点" },
-        { id: 89, tier: "xiaoxiong",  title: "微尘蔽目", poem: "些许飞尘迷望眼，拂清之后见真章。", desc: "容易被某个微小缺点或片面情绪遮蔽大局，退后一步看全貌。", yi: "换视角审视、客观冷静", ji: "因小失大" },
-        { id: 90, tier: "zhongxiong", title: "急流难渡", poem: "暴雨初停溪水浑，待他水落再行轮。", desc: "时机尚显紊乱，此时强行推进谈判或表态易碰钉子，宜缓一日。", yi: "延后商议、沉淀情绪", ji: "急于逼宫" },
-
-        { id: 91, tier: "zhongxiong", title: "云迷归路", poem: "暮烟四合失前村，且驻轻鞍待晓暾。", desc: "前方讯息混杂、判断成本偏高，此时贸然拍板易走弯路，宜待明朗再动。", yi: "暂缓表态、交叉核实", ji: "仓促拍板" },
-        { id: 92, tier: "xiaoji",     title: "燕语莺啼", poem: "春园花暖百禽鸣，谈笑风生万事轻。", desc: "沟通氛围极佳，适合破冰、调解或轻松聚会，言语自带感染力。", yi: "演讲、谈判、聚餐聊天", ji: "沉默憋闷" },
-        { id: 93, tier: "daxiong",    title: "冰炭难容", poem: "水火相逢势不休，早分界限免添忧。", desc: "立场或价值观存在根本冲突，勉强凑合只会两败俱伤，宜划清界线。", yi: "明确边界、各自安好", ji: "勉强委曲求全" },
-        { id: 94, tier: "zhongji",    title: "步步莲花", poem: "行稳致远自生香，处处逢源韵味长。", desc: "每走一步都有正向反馈，节奏掌控精准，令人越做越有信心。", yi: "按计划推进、记录亮点", ji: "随意更改章法" },
-        { id: 95, tier: "xiaoxiong",  title: "秋蝉噤声", poem: "凉意初侵万籁收，静藏锋芒待来秋。", desc: "外界热情降温，曝光与回应略少，宜把重心转回内部修炼。", yi: "打磨内功、查漏补缺", ji: "强求关注" },
-        { id: 96, tier: "ping",       title: "云淡风轻", poem: "晴空万里几浮云，不喜不悲自在身。", desc: "心态平和则万事无碍，今日宜随性安稳，不必给自己设太多执念。", yi: "散心、听歌、从容处事", ji: "自寻烦恼" },
-        { id: 97, tier: "zhongxiong", title: "盲人摸象", poem: "仅凭一角论全形，须合众言始得明。", desc: "掌握的信息尚属片面，切忌只凭局部体验就下死结论。", yi: "多方调研、听取反面意见", ji: "武断下结论" },
-        { id: 98, tier: "xiaoji",     title: "桂子飘香", poem: "八月庭前暗送芳，佳音缓至韵悠长。", desc: "口碑与好名声正在悄然传播，虽不喧哗却极具后劲。", yi: "善待细节、积累信誉", ji: "急于求成" },
-        { id: 99, tier: "daxiong",    title: "风雪夜归", poem: "暮雪封山路转寒，慎行一步保平安。", desc: "外部环境严峻且变量增多，出行、财务与健康皆应以安全为第一。", yi: "低调避险、早归安歇", ji: "冒险赶路、高风险投机" },
-        { id: 100, tier: "daji",      title: "功德圆满", poem: "百尺竿头终得渡，满天星斗贺功成。", desc: "百签压轴上上签，历尽耕耘终迎大成，心想事成、圆满顺遂。", yi: "收官大捷、庆功立愿、开启新章", ji: "忘本懈怠" }
+      const ROUND_NAMES = [
+        { name: "128 进 64", stage: "128 强", full: "第 1 轮 · 128 进 64", matches: 64 },
+        { name: "64 进 32",  stage: "64 强",  full: "第 2 轮 · 64 进 32",  matches: 32 },
+        { name: "32 进 16",  stage: "32 强",  full: "第 3 轮 · 32 进 16",  matches: 16 },
+        { name: "16 进 8",   stage: "16 强",  full: "第 4 轮 · 16 进 8",   matches: 8 },
+        { name: "8 进 4",    stage: "8 强",   full: "第 5 轮 · 8 进 4",    matches: 4 },
+        { name: "4 进 2",    stage: "4 强",   full: "第 6 轮 · 4 进 2（半决赛）", matches: 2 },
+        { name: "2 进 1",    stage: "亚军",   full: "第 7 轮 · 2 进 1（总决赛）", matches: 1 }
       ];
 
-      const FORTUNE_BY_ID = Object.fromEntries(FORTUNES.map(f => [f.id, f]));
+      // 8 Factions x 16 Characters = 128 Unique Characters
+      const FACTIONS = [
+        {
+          name: "江湖侠客",
+          chars: [
+            ["🗡️", "独孤剑", "只信手中三尺青锋"],
+            ["🥋", "白衣少侠", "踏雪无痕，出拳如风"],
+            ["🍶", "醉仙翁", "越醉越准的玄学猜拳"],
+            ["🪷", "青莲剑仙", "一步一诗，三步定胜"],
+            ["🥊", "铁掌帮主", "常年只练石头一招"],
+            ["🥷", "暗影刺客", "出手无声，专克大意"],
+            ["🪭", "折扇书生", "谈笑间看穿对手套路"],
+            ["🏹", "神箭飞狐", "百步穿杨，绝不手软"],
+            ["🔔", "少林扫地僧", "深藏不露的终极黑马"],
+            ["🎻", "琴魔圣手", "十指翻飞，变招莫测"],
+            ["👒", "斗笠刀客", "独行天涯，不问输赢"],
+            ["🐍", "五毒教主", "偏爱冷门奇招取胜"],
+            ["🔥", "烈火掌门", "气势先压倒半个赛场"],
+            ["❄️", "寒冰仙子", "冷静到从不露出一丝破绽"],
+            ["🎋", "翠竹居士", "顺势而为，以柔克刚"],
+            ["🦅", "天山鹰王", "眼神锐利，锁定胜局"]
+          ]
+        },
+        {
+          name: "神话仙灵",
+          chars: [
+            ["🐒", "齐天大圣", "七十二变，猜拳岂能输"],
+            ["🔥", "哪吒", "脚踩风火轮，速战速决"],
+            ["🦊", "九尾狐", "笑眯眯让你猜不透"],
+            ["🐉", "东海青龙", "呼风唤雨，自带主角光环"],
+            ["🐦‍🔥", "南明朱雀", "逆境涅槃，越打越旺"],
+            ["🐅", "西极白虎", "刚猛无匹，正面硬刚"],
+            ["🐢", "北冥玄武", "稳守反击，耗死对手"],
+            ["🐇", "广寒玉兔", "软萌外表藏着连胜暴击"],
+            ["⚡", "雷公", "电光石火一击分高下"],
+            ["🌙", "嫦娥仙子", "从容淡雅，轻取对手"],
+            ["👁️", "二郎真君", "三眼齐开也防不住真随机"],
+            ["🦌", "九色神鹿", "自带祥瑞加成的幸运儿"],
+            ["🧚", "花间精灵", "轻盈灵动，专打高种子"],
+            ["🧜", "沧海鲛人", "深海听潮，静待胜机"],
+            ["🦄", "麒麟瑞兽", "逢凶化吉的传说级选手"],
+            ["☁️", "太白金星", "和气生财，先礼后兵"]
+          ]
+        },
+        {
+          name: "三国群英",
+          chars: [
+            ["🪶", "诸葛亮", "羽扇轻摇，算尽天机"],
+            ["🐎", "常山赵子龙", "七进七出，单骑突围"],
+            ["🔱", "飞将吕布", "人中吕布，猜拳战神"],
+            ["⚔️", "武圣关羽", "过五关斩六将，直指冠军"],
+            ["👑", "魏武曹操", "宁教我赢天下人"],
+            ["⛵", "美周郎周瑜", "火攻连胜，意气风发"],
+            ["💃", "闭月貂蝉", "微笑之间逆转战局"],
+            ["🐢", "冢虎司马懿", "隐忍到最后才是赢家"],
+            ["🐻", "猛将张飞", "一声暴喝震飞剪刀"],
+            ["🦁", "锦马超", "锐不可当，快攻制胜"],
+            ["🎯", "老将黄忠", "宝刀未老，越晚越准"],
+            ["🦊", "毒士贾诩", "从不按常理出拳"],
+            ["📜", "鬼才郭嘉", "奇谋迭出，出其不意"],
+            ["🏯", "小霸王孙策", "天生猛将，气冲霄汉"],
+            ["🛡️", "古之恶来典韦", "铜墙铁壁，硬扛平局"],
+            ["🪉", "才女蔡文姬", "温婉沉静，稳扎稳打"]
+          ]
+        },
+        {
+          name: "奇幻冒险",
+          chars: [
+            ["🧙", "火焰大法师", "咏唱三秒，爆裂出拳"],
+            ["🛡️", "黄金圣骑士", "荣耀与正义站在我这边"],
+            ["🧝", "暗夜精灵", "林间幽影，精准反制"],
+            ["⚒️", "矮人铁匠", "一锤定音，石头专精"],
+            ["🐲", "驯龙骑士", "骑着巨龙来参加猜拳"],
+            ["🪕", "吟游诗人", "边唱战歌边抽盲盒手势"],
+            ["🧛", "猩红伯爵", "午夜贵族，优雅连胜"],
+            ["🐺", "月下狼人", "满月时胜率体感翻倍"],
+            ["🧪", "炼金术士", "试图把平局炼成胜局"],
+            ["🔮", "星辰占卜师", "水晶球说这把出布"],
+            ["☠️", "亡灵领主", "哪怕出局也要打满加赛"],
+            ["🏴‍☠️", "深海船长", "全凭海风和运气航行"],
+            ["🗿", "远古石像鬼", "站着不动也能赢下一轮"],
+            ["🧚‍♀️", "森林德鲁伊", "听从自然物理噪声的指引"],
+            ["🗡️", "魔剑猎人", "专斩热门夺冠大热"],
+            ["🎭", "幻影小丑", "永远猜不到下一秒出啥"]
+          ]
+        },
+        {
+          name: "科幻机甲",
+          chars: [
+            ["💻", "量子黑客", "试图抓包但发现是真随机"],
+            ["🚀", "星际舰长", "目标星辰大海与总冠军"],
+            ["🤖", "零号机甲", "同步率 400% 全力出拳"],
+            ["🦾", "赛博义体", "机械臂出拳精度 0.01mm"],
+            ["⏳", "时间旅人", "刚从总决赛现场穿越回来"],
+            ["🧠", "超级 AI 核心", "算力拉满仍败给物理噪声"],
+            ["🛸", "外星观察员", "来地球考察人类猜拳文明"],
+            ["🛰️", "轨道激光炮", "高维打击，一发入魂"],
+            ["⚡", "脉冲特工", "毫秒级反应速度"],
+            ["🌌", "星云漫游者", "漫步银河，佛系晋级"],
+            ["🔋", "聚变工程师", "能量满格，绝不熄火"],
+            ["🕶️", "矩阵觉醒者", "躲得开子弹躲不开布"],
+            ["📡", "深空信号员", "自带宇宙微波背景噪声"],
+            ["🧬", "基因改造者", "天赋异禀的猜拳体格"],
+            ["🧊", "冷冻休眠者", "沉睡百年醒来只为这一局"],
+            ["⚙️", "蒸汽朋克技师", "齿轮咔哒一响，手势落定"]
+          ]
+        },
+        {
+          name: "萌宠战队",
+          chars: [
+            ["🍊", "橘猫大王", "十只橘猫九只赢，还有一只在平局"],
+            ["🐕", "柴犬队长", "歪头微笑，狗头保命"],
+            ["🦫", "卡皮巴拉", "情绪稳定，出什么都随缘"],
+            ["🐼", "功夫熊猫", "吃饱竹子再认真猜拳"],
+            ["🐧", "社恐企鹅", "虽然紧张但一路偷赢"],
+            ["🐹", "暴躁仓鼠", "腮帮鼓鼓，气势拉满"],
+            ["🐸", "旅行青蛙", "刚寄回明信片就来参赛"],
+            ["🦆", "可达鸭系选手", "抱着头居然连过三轮"],
+            ["🐱", "布偶仙猫", "靠颜值吸引幸运女神"],
+            ["🐶", "哈士奇拆家王", "完全没有战术就是最强战术"],
+            ["🦝", "干脆面浣熊", "偷偷洗干净手再出拳"],
+            ["🦉", "熬夜猫头鹰", "越到决胜轮越精神"],
+            ["🐙", "章鱼保罗二世", "八只触手同时猜拳"],
+            ["🦔", "傲娇刺猬", "浑身是刺，专克石头"],
+            ["🐨", "嗜睡考拉", "打个哈欠顺手晋级了"],
+            ["🦈", "蓝鲸宝宝", "体格最大，运气最宽"]
+          ]
+        },
+        {
+          name: "校园职场",
+          chars: [
+            ["📚", "卷王学霸", "连猜拳都整理了错题本"],
+            ["🐟", "摸鱼大师", "划着水不知不觉进了决赛"],
+            ["☕", "咖啡续命师", "三杯冰美式拉满手速"],
+            ["👨‍💻", "全栈码农", "坚信没有 Bug 只有玄学"],
+            ["📋", "产品经理", "现场提出五轮三胜新需求"],
+            ["🎓", "实习生小王", "初生牛犊，专克老前辈"],
+            ["🎨", "熬夜设计师", "这把出拳一定要够对齐"],
+            ["📊", "数据分析师", "一边输一边验证卡方检验"],
+            ["🧪", "实验室博士", "认真记录每一次物理比特"],
+            ["🏃", "体委队长", "体能充沛，不怕十连平"],
+            ["🎤", "社团主席", "气氛组核心，气场全开"],
+            ["📦", "快递战神", "风驰电掣，绝不迟到"],
+            ["🛏️", "早八困难户", "迷迷糊糊反而超常发挥"],
+            ["🧾", "财务大管家", "精打细算每一比特熵值"],
+            ["🎧", "播客主播", "边解说边亲自下场夺冠"],
+            ["🧹", "宿管阿姨", "全场气场最稳的隐藏 Boss"]
+          ]
+        },
+        {
+          name: "美食军团",
+          chars: [
+            ["🍲", "麻辣火锅", "滚烫沸腾，热情碾压"],
+            ["🧋", "珍珠奶茶", "七分糖去冰，甜蜜暴击"],
+            ["🥟", "蟹黄小笼包", "皮薄馅大，一咬爆汁"],
+            ["🍜", "兰州拉面", "一清二白，根根顺滑"],
+            ["🍢", "深夜烤串", "没有一顿烧烤赢不了的局"],
+            ["🥐", "法式可颂", "层层酥脆，优雅突围"],
+            ["🍕", "拉丝披萨", "芝士就是力量"],
+            ["🍣", "三文鱼寿司", "新鲜直击，干脆利落"],
+            ["🌮", "墨西哥卷饼", "酸辣爽口，出奇制胜"],
+            ["🍰", "草莓蛋糕", "软甜治愈，运气爆棚"],
+            ["🍦", "海盐冰淇淋", "冷酷外表下的温柔暴击"],
+            ["🍗", "黄金脆皮鸡", "香到对手忘了出拳"],
+            ["🥘", "海鲜大咖", "豪华阵容，排面拉满"],
+            ["🍡", "冰糖葫芦", "一串连胜，红红火火"],
+            ["🍵", "抹茶大福", "软糯扎实，静待花开"],
+            ["🌶️", "重庆小面", "一碗入魂，辣翻全场"]
+          ]
+        }
+      ];
 
-      function emptyTierCounts() {
-        return {
-          daji: 0, zhongji: 0, xiaoji: 0, ping: 0,
-          xiaoxiong: 0, zhongxiong: 0, daxiong: 0
-        };
+      // Build 128 characters interleaved across factions so default bracket seeding has fun cross-faction matchups!
+      const CHARACTERS = [];
+      let nextId = 1;
+      for (let slot = 0; slot < 16; slot++) {
+        for (let fIdx = 0; fIdx < FACTIONS.length; fIdx++) {
+          const faction = FACTIONS[fIdx];
+          const [emoji, name, bio] = faction.chars[slot];
+          CHARACTERS.push({
+            id: nextId++,
+            emoji,
+            name,
+            faction: faction.name,
+            bio
+          });
+        }
       }
+      const CHAR_BY_ID = Object.fromEntries(CHARACTERS.map(c => [c.id, c]));
 
+      // ---------- Application State ----------
       const state = {
-        total: 0,
-        tierCounts: emptyTierCounts(),
-        lotCounts: {}, // { [lotId]: count }
-        currentStreakGroup: null, // 'good' | 'neutral' | 'bad'
-        currentStreak: 0,
-        maxGoodStreak: 0,
-        maxPingStreak: 0,
-        maxBadStreak: 0,
-        history: [], // recent up to 40 lot IDs
-        freqCurve: [], // { g, p, b } percentages
         source: "jitter", // 'jitter' | 'cam' | 'mic'
+        phase: "select", // 'select' | 'arena'
         busy: false,
-        catalogFilter: "all"
+        autoRunning: false,
+        factionFilter: "all",
+        searchQuery: "",
+        selectedCharId: null,
+        initialOrder: CHARACTERS.map(c => c.id), // 128 char IDs in seeding order
+        bracketShuffled: false,
+
+        // Tournament state
+        currentRoundIdx: 0, // 0..6 (or 7 when finished)
+        viewingRoundIdx: 0, // which completed round's settlement is displayed
+        survivors: [], // current round contenders (char IDs)
+        rounds: [], // array of settled round objects
+        championId: null,
+        playerEliminatedRound: null, // null if alive or champion, else 0..6
+        playerEliminatedBy: null,
+        matchFilter: "all", // 'all' | 'player' | 'ties'
+        matchSearch: "",
+
+        // Cumulative true-random telemetry
+        totalBitsConsumed: 0,
+        totalRejects11: 0,
+        totalThrows: 0,
+        throwCounts: [0, 0, 0], // rock, scissors, paper
+        totalTies: 0,
+        longestTieMatch: null
       };
 
-      // Camera CMOS Quantum Shot Noise hardware state
+      // Camera CMOS hardware state
       const cam = {
         stream: null,
         canvas: document.createElement("canvas"),
@@ -1673,7 +1615,7 @@
       cam.canvas.height = 48;
       cam.ctx = cam.canvas.getContext("2d", { willReadFrequently: true });
 
-      // Microphone Thermal/Acoustic Noise hardware state
+      // Microphone hardware state
       const mic = {
         stream: null,
         audioCtx: null,
@@ -1683,7 +1625,7 @@
         rafId: null
       };
 
-      // CPU Jitter calibration (measures clock resolution to choose 1x or 2x VN XOR per bit)
+      // CPU Jitter calibration
       const jitterCfg = {
         calibrated: false,
         xorPerBit: 2
@@ -1699,56 +1641,61 @@
         meterWrap: document.getElementById("meterWrap"),
         meterLabel: document.getElementById("meterLabel"),
         meterFill: document.getElementById("meterFill"),
+        entropyCounter: document.getElementById("entropyCounter"),
 
-        lotNumBadge: document.getElementById("lotNumBadge"),
-        lotRankBadge: document.getElementById("lotRankBadge"),
-        emblem: document.getElementById("fortuneEmblem"),
-        emblemChar: document.getElementById("emblemChar"),
-        emblemSub: document.getElementById("emblemSub"),
-        resultMessage: document.getElementById("resultMessage"),
-        lotDetail: document.getElementById("lotDetail"),
-        lotPoem: document.getElementById("lotPoem"),
-        lotDesc: document.getElementById("lotDesc"),
-        lotYi: document.getElementById("lotYi"),
-        lotJi: document.getElementById("lotJi"),
-        traceLine: document.getElementById("traceLine"),
+        selectPanel: document.getElementById("selectPanel"),
+        randomPickBtn: document.getElementById("randomPickBtn"),
+        selectedBanner: document.getElementById("selectedBanner"),
+        selectedAvatar: document.getElementById("selectedAvatar"),
+        selectedName: document.getElementById("selectedName"),
+        selectedFactionBadge: document.getElementById("selectedFactionBadge"),
+        selectedBio: document.getElementById("selectedBio"),
+        shuffleBracketBtn: document.getElementById("shuffleBracketBtn"),
+        startTournamentBtn: document.getElementById("startTournamentBtn"),
+        selectTrace: document.getElementById("selectTrace"),
+        rosterSearch: document.getElementById("rosterSearch"),
+        rosterCountLabel: document.getElementById("rosterCountLabel"),
+        factionPills: document.getElementById("factionPills"),
+        rosterGrid: document.getElementById("rosterGrid"),
 
-        drawBtn: document.getElementById("drawBtn"),
-        draw10Btn: document.getElementById("draw10Btn"),
-        draw100Btn: document.getElementById("draw100Btn"),
-        catalogBtn: document.getElementById("catalogBtn"),
-        resetBtn: document.getElementById("resetBtn"),
+        arenaPanel: document.getElementById("arenaPanel"),
+        arenaTitle: document.getElementById("arenaTitle"),
+        arenaSub: document.getElementById("arenaSub"),
+        rematchSameBtn: document.getElementById("rematchSameBtn"),
+        reselectBtn: document.getElementById("reselectBtn"),
+        stepper: document.getElementById("stepper"),
 
-        goodCount: document.getElementById("goodCount"),
-        pingCount: document.getElementById("pingCount"),
-        badCount: document.getElementById("badCount"),
-        goodFreq: document.getElementById("goodFreq"),
-        pingFreq: document.getElementById("pingFreq"),
-        badFreq: document.getElementById("badFreq"),
-        goodStreak: document.getElementById("goodStreak"),
-        pingStreak: document.getElementById("pingStreak"),
-        badStreak: document.getElementById("badStreak"),
-        totalCount: document.getElementById("totalCount"),
-        uniqueCount: document.getElementById("uniqueCount"),
-        currentStreakText: document.getElementById("currentStreakText"),
-        chiSquareText: document.getElementById("chiSquareText"),
-        tierGrid: document.getElementById("tierGrid"),
-        ratioTrack: document.getElementById("ratioTrack"),
-        ratioGood: document.getElementById("ratioGood"),
-        ratioPing: document.getElementById("ratioPing"),
-        ratioBad: document.getElementById("ratioBad"),
-        freqChart: document.getElementById("freqChart"),
-        chartEmpty: document.getElementById("chartEmpty"),
-        historyList: document.getElementById("historyList"),
+        spotlightCard: document.getElementById("spotlightCard"),
+        spotlightKicker: document.getElementById("spotlightKicker"),
+        duelStage: document.getElementById("duelStage"),
+        spotlightMsg: document.getElementById("spotlightMsg"),
+        nextPreview: document.getElementById("nextPreview"),
+        spotlightTrace: document.getElementById("spotlightTrace"),
+        progressWrap: document.getElementById("progressWrap"),
+        progressFill: document.getElementById("progressFill"),
+        progressLabel: document.getElementById("progressLabel"),
+        runRoundBtn: document.getElementById("runRoundBtn"),
+        autoRunBtn: document.getElementById("autoRunBtn"),
 
-        catalogModal: document.getElementById("catalogModal"),
-        catalogModalTitle: document.getElementById("catalogModalTitle"),
-        closeCatalogBtn: document.getElementById("closeCatalogBtn"),
-        catalogFilters: document.getElementById("catalogFilters"),
-        catalogBody: document.getElementById("catalogBody")
+        settlementSection: document.getElementById("settlementSection"),
+        settlementTitle: document.getElementById("settlementTitle"),
+        settlementMeta: document.getElementById("settlementMeta"),
+        settlementGrid: document.getElementById("settlementGrid"),
+        rpsLegend: document.getElementById("rpsLegend"),
+        barRock: document.getElementById("barRock"),
+        barScissors: document.getElementById("barScissors"),
+        barPaper: document.getElementById("barPaper"),
+        matchFilters: document.getElementById("matchFilters"),
+        matchSearch: document.getElementById("matchSearch"),
+        matchList: document.getElementById("matchList"),
+
+        championSummary: document.getElementById("championSummary"),
+        championRoadTitle: document.getElementById("championRoadTitle"),
+        overallChiText: document.getElementById("overallChiText"),
+        championRoadList: document.getElementById("championRoadList")
       };
 
-      // ---------- Helpers ----------
+      // ---------- Utility Helpers ----------
       function sleep(ms) {
         return new Promise(r => setTimeout(r, ms));
       }
@@ -1757,22 +1704,21 @@
         return new Promise(r => requestAnimationFrame(() => r()));
       }
 
-      function pad2(n) {
-        return String(n).padStart(2, "0");
+      function pad3(n) {
+        return String(n).padStart(3, "0");
       }
 
-      // Exact upper-tail chi-square p-value for even degrees of freedom df = 2m:
-      // P(X >= x) = exp(-x/2) * sum_{j=0}^{m-1} (x/2)^j / j!
-      function chiSquarePValueEvenDf(chi2, df) {
-        const m = df / 2;
-        const u = Math.max(0, chi2 / 2);
-        let sum = 1;
-        let term = 1;
-        for (let j = 1; j < m; j++) {
-          term *= u / j;
-          sum += term;
+      function rpsWinner(moveA, moveB) {
+        // 0=Rock beats 1=Scissors, 1=Scissors beats 2=Paper, 2=Paper beats 0=Rock
+        if (moveA === moveB) return 0;
+        if ((moveA === 0 && moveB === 1) || (moveA === 1 && moveB === 2) || (moveA === 2 && moveB === 0)) {
+          return 1; // A wins
         }
-        return Math.min(1, Math.max(0, Math.exp(-u) * sum));
+        return 2; // B wins
+      }
+
+      function chiSquarePValueDf2(chi2) {
+        return Math.min(1, Math.max(0, Math.exp(-Math.max(0, chi2) / 2)));
       }
 
       function setStatus(level, text) {
@@ -1780,11 +1726,15 @@
         el.statusDot.className = "status-dot" + (level ? ` ${level}` : "");
       }
 
+      function updateEntropyCounter() {
+        el.entropyCounter.textContent = `累计物理位：${state.totalBitsConsumed.toLocaleString("zh-CN")} bit · 丢弃(11)：${state.totalRejects11}`;
+      }
+
       function updateMonitorUI() {
         if (state.source === "jitter") {
           el.meterWrap.classList.remove("visible");
           el.camVideo.classList.remove("visible");
-          el.monitorText.textContent = "纯本地离线模式：实时测量 CPU 指令周期与时钟跳变的物理抖动，经冯·诺依曼去偏与 7-bit 拒绝采样无偏抽取百签。";
+          el.monitorText.textContent = "纯本地离线模式：每次出拳消耗 2-bit 物理噪声（拒绝丢弃 11），严格保证 ✊/✌️/🖐️ 各 1/3 概率。";
         } else if (state.source === "cam") {
           el.meterWrap.classList.add("visible");
           el.meterLabel.textContent = "帧间光子涨落";
@@ -1797,7 +1747,7 @@
       }
 
       // ============================================================
-      // SOURCE 1 (DEFAULT): CPU Physical Timing Jitter + Von Neumann
+      // PURE-LOCAL PHYSICAL BIT STREAM EXTRACTORS (ZERO PRNG)
       // ============================================================
       function calibrateJitterClock() {
         if (jitterCfg.calibrated) return;
@@ -1814,20 +1764,17 @@
           guard++;
         }
         const avgMs = ticks > 0 ? (edge - t0) / ticks : 1;
-        // On fast clocks (<= 0.35ms/tick, e.g. Chromium), XOR 2 VN bits per output bit.
-        // On coarse 1ms clocks (e.g. Firefox), 1 pure VN bit per output bit keeps batch draws snappy.
+        // Fast high-res clocks (<=0.35ms): XOR 2 VN bits per output bit.
+        // Coarse 1ms clocks: 1 pure VN bit per output bit keeps 64-match rounds snappy.
         jitterCfg.xorPerBit = avgMs <= 0.35 ? 2 : 1;
         jitterCfg.calibrated = true;
       }
 
-      function createJitterBitReader() {
+      function createCPUJitterSession() {
         calibrateJitterClock();
-        // Align to a fresh clock edge once
         const initEdge = performance.now();
         let initGuard = 0;
         while (performance.now() === initEdge && initGuard < 2000000) initGuard++;
-        let totalTicks = 0;
-        let totalLoops = 0;
 
         function nextTickCount() {
           const start = performance.now();
@@ -1835,13 +1782,10 @@
           while (performance.now() === start && count < 2000000) {
             count++;
           }
-          const advanced = performance.now() > start;
-          totalTicks++;
-          totalLoops += count;
-          return { count, advanced };
+          return { count, advanced: performance.now() > start };
         }
 
-        function nextVonNeumannBit() {
+        function nextVNBit() {
           for (let tries = 0; tries < 96; tries++) {
             const s1 = nextTickCount();
             const s2 = nextTickCount();
@@ -1850,75 +1794,36 @@
             }
             const b1 = s1.count & 1;
             const b2 = s2.count & 1;
-            if (b1 !== b2) {
-              return { bit: b1 }; // 01 -> 0, 10 -> 1
-            }
+            if (b1 !== b2) return { bit: b1 };
           }
           return { error: "CPU 时钟抖动熵不足（未能提取有效冯·诺依曼去偏位）。严格模式拒绝降级伪随机。" };
         }
 
-        function nextBit() {
-          let acc = 0;
-          for (let k = 0; k < jitterCfg.xorPerBit; k++) {
-            const r = nextVonNeumannBit();
-            if (r.error) return r;
-            acc ^= r.bit;
-          }
-          return { bit: acc };
-        }
-
         return {
-          nextBit,
-          stats() {
-            return {
-              totalTicks,
-              avgLoops: totalTicks > 0 ? Math.round(totalLoops / totalTicks) : 0
-            };
+          label: "CPU 时钟抖动",
+          async nextBit() {
+            let acc = 0;
+            for (let k = 0; k < jitterCfg.xorPerBit; k++) {
+              const r = nextVNBit();
+              if (r.error) return r;
+              acc ^= r.bit;
+            }
+            state.totalBitsConsumed++;
+            return { bit: acc };
           }
         };
       }
 
-      // Unbiased 7-bit rejection sampling over 0..99 (100 fortunes)
-      function drawOneFromCPUJitter() {
-        const reader = createJitterBitReader();
-        let rejects = 0;
-
-        for (let attempt = 0; attempt < 32; attempt++) {
-          let val = 0;
-          const bits = [];
-          for (let i = 0; i < 7; i++) {
-            const r = reader.nextBit();
-            if (r.error) return { error: r.error };
-            bits.push(r.bit);
-            val = (val << 1) | r.bit;
-          }
-          if (val < FORTUNES.length) {
-            const fortune = FORTUNES[val];
-            const tier = TIER_MAP[fortune.tier];
-            const st = reader.stats();
-            const rejStr = rejects > 0 ? ` · 拒绝采样跳过 ${rejects} 次(≥100)` : "";
-            return {
-              fortune,
-              trace: `CPU 物理时钟抖动 · 7 bit [${bits.join("")}] (=${val})${rejStr} · 采样 ${st.totalTicks} ticks (均值 ${st.avgLoops} 轮) → 第 ${pad2(fortune.id)} 签「${fortune.title}」（${tier.label}）`
-            };
-          }
-          rejects++;
-        }
-        return { error: "7-bit 拒绝采样重试超限，请重试。严格模式拒绝降级伪随机。" };
-      }
-
-      // ============================================================
-      // SOURCE 2: Camera CMOS Photon Shot Noise + Von Neumann
-      // ============================================================
+      // Camera Hardware Management & Bit Stream
       async function startCamera() {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           setStatus("warn", "摄像头需在 localhost 或 HTTPS 环境下启用");
-          el.monitorText.textContent = "浏览器限制：请运行本地静态服务 node server.js 并访问 http://localhost:3000（纯本地无远程接口），或切换「CPU 时钟抖动」。";
+          el.monitorText.textContent = "浏览器限制：请在 HTTPS（如 GitHub Pages）或本地运行 node server.js 访问 http://localhost:3000，或使用「CPU 时钟抖动」。";
           return false;
         }
         try {
           setStatus("idle", "正在请求摄像头权限以采集光子散粒噪声...");
-          el.monitorText.textContent = "请在弹窗中允许摄像头权限（画面仅在本地内存中提取像素涨落，绝不保存或上传）";
+          el.monitorText.textContent = "请在弹窗中允许摄像头权限（仅在本地内存中提取像素涨落，绝不保存或上传）";
           cam.stream = await navigator.mediaDevices.getUserMedia({
             video: { width: { ideal: 160 }, height: { ideal: 120 }, facingMode: "user" },
             audio: false
@@ -1929,7 +1834,7 @@
           cam.prevFrame = null;
           el.camVideo.classList.add("visible");
           setStatus("", "摄像头 CMOS 光子散粒噪声实时采集中（纯本地）");
-          el.monitorText.textContent = "已开启 CMOS 传感器：即便镜头静止或被遮挡，量子光子涨落与暗电流仍持续产生真随机噪声。";
+          el.monitorText.textContent = "已开启 CMOS 传感器：相邻帧量子光子涨落与暗电流持续提供真随机比特。";
           loopCamMonitor();
           return true;
         } catch (err) {
@@ -1972,112 +1877,76 @@
             }
           }
           const pct = Math.min(100, Math.max(2, Math.round((changed / Math.max(1, sampled)) * 100)));
-          if (state.source === "cam") {
-            el.meterFill.style.width = pct + "%";
-          }
+          if (state.source === "cam") el.meterFill.style.width = pct + "%";
         }
         cam.prevFrame = new Uint8ClampedArray(curr);
         cam.rafId = requestAnimationFrame(loopCamMonitor);
       }
 
-      async function drawBatchFromCamera(times) {
-        if (!cam.ready) {
-          return { error: "摄像头未就绪，请先允许权限或切换其他本地物理随机源。" };
-        }
-        const results = [];
-        let frameA = new Uint8ClampedArray(grabCamFrame());
-        await nextAnimationFrame();
-        await nextAnimationFrame();
-        let frameB = new Uint8ClampedArray(grabCamFrame());
+      function createCameraSession() {
+        let frameA = null;
+        let frameB = null;
         let cursor = 0;
-        let framesCaptured = 2;
-        const bitPool = [];
+        let framesCaptured = 0;
         let pendingBit = null;
+        const vnQueue = [];
 
-        async function getFreshBits(needCount) {
-          while (bitPool.length < needCount) {
-            if (cursor + 3 >= frameB.length) {
-              frameA = frameB;
-              await nextAnimationFrame();
-              await nextAnimationFrame();
-              frameB = new Uint8ClampedArray(grabCamFrame());
-              framesCaptured++;
-              cursor = 0;
-              if (framesCaptured > times * 4 + 24) {
-                return { error: "摄像头连续多帧画面完全静止（无像素涨落），严格模式拒绝降级伪随机，请检查摄像头是否被系统禁用或输出黑屏定格。" };
-              }
+        return {
+          label: "CMOS 光子散粒噪声",
+          async nextBit() {
+            if (!cam.ready) {
+              return { error: "摄像头未就绪，请先允许权限或切换「CPU 时钟抖动」。" };
             }
-
-            // Sample R, G, B of every 4th pixel (stride 16 bytes) for spatial independence
-            for (let ch = 0; ch < 3; ch++) {
-              const diff = frameB[cursor + ch] - frameA[cursor + ch];
-              if (diff !== 0) {
-                const b = Math.abs(diff) & 1;
-                if (pendingBit === null) {
-                  pendingBit = b;
+            while (vnQueue.length < 2) {
+              if (!frameB || cursor + 3 >= frameB.length) {
+                if (!frameA) {
+                  frameA = new Uint8ClampedArray(grabCamFrame());
+                  framesCaptured = 1;
                 } else {
-                  if (pendingBit !== b) {
-                    bitPool.push(pendingBit);
-                  }
-                  pendingBit = null;
+                  frameA = frameB;
+                }
+                await nextAnimationFrame();
+                await nextAnimationFrame();
+                frameB = new Uint8ClampedArray(grabCamFrame());
+                framesCaptured++;
+                cursor = 0;
+                if (framesCaptured > 600) {
+                  return { error: "摄像头连续多帧画面完全静止（无像素涨落），严格模式拒绝降级伪随机。" };
                 }
               }
+              for (let ch = 0; ch < 3; ch++) {
+                const diff = frameB[cursor + ch] - frameA[cursor + ch];
+                if (diff !== 0) {
+                  const b = Math.abs(diff) & 1;
+                  if (pendingBit === null) {
+                    pendingBit = b;
+                  } else {
+                    if (pendingBit !== b) vnQueue.push(pendingBit);
+                    pendingBit = null;
+                  }
+                }
+              }
+              cursor += 12; // every 3rd pixel for spatial independence
             }
-            cursor += 16;
+            const bit = vnQueue.shift() ^ vnQueue.shift();
+            state.totalBitsConsumed++;
+            return { bit };
           }
-          // Pairwise XOR of 2 VN bits per output bit for extra whiteness
-          const out = [];
-          for (let i = 0; i < needCount / 2; i++) {
-            out.push(bitPool.shift() ^ bitPool.shift());
-          }
-          return { bits: out };
-        }
-
-        while (results.length < times) {
-          let rejects = 0;
-          let picked = null;
-          for (let attempt = 0; attempt < 32; attempt++) {
-            const got = await getFreshBits(14); // 14 VN bits -> 7 whitened bits
-            if (got.error) return { error: got.error };
-            let val = 0;
-            for (const b of got.bits) val = (val << 1) | b;
-            if (val < FORTUNES.length) {
-              picked = { fortune: FORTUNES[val], bits: got.bits, val, rejects };
-              break;
-            }
-            rejects++;
-          }
-          if (!picked) {
-            return { error: "摄像头 7-bit 拒绝采样重试超限，严格模式拒绝降级伪随机。" };
-          }
-          const tier = TIER_MAP[picked.fortune.tier];
-          const rejStr = picked.rejects > 0 ? ` · 跳过 ${picked.rejects} 次(≥100)` : "";
-          results.push({
-            fortune: picked.fortune,
-            trace: `CMOS 光子散粒噪声 · 捕获 ${framesCaptured} 帧 · 7 bit [${picked.bits.join("")}] (=${picked.val})${rejStr} → 第 ${pad2(picked.fortune.id)} 签「${picked.fortune.title}」（${tier.label}）`
-          });
-        }
-        return { results };
+        };
       }
 
-      // ============================================================
-      // SOURCE 3: Microphone Thermal/Acoustic Noise + Von Neumann
-      // ============================================================
+      // Microphone Hardware Management & Bit Stream
       async function startMicrophone() {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           setStatus("warn", "麦克风需在 localhost 或 HTTPS 环境下启用");
-          el.monitorText.textContent = "浏览器限制：请运行本地静态服务 node server.js 并访问 http://localhost:3000（纯本地无远程接口），或切换「CPU 时钟抖动」。";
+          el.monitorText.textContent = "浏览器限制：请在 HTTPS（如 GitHub Pages）或本地运行 node server.js 访问 http://localhost:3000，或使用「CPU 时钟抖动」。";
           return false;
         }
         try {
           setStatus("idle", "正在请求麦克风权限以采集热噪声与环境声学噪声...");
           el.monitorText.textContent = "请在弹窗中允许麦克风权限（仅在本地内存提取底噪位，不录音不上传）";
           mic.stream = await navigator.mediaDevices.getUserMedia({
-            audio: {
-              echoCancellation: false,
-              noiseSuppression: false,
-              autoGainControl: false
-            }
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
           });
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           mic.audioCtx = new AudioCtx();
@@ -2088,7 +1957,7 @@
           src.connect(mic.analyser);
           mic.ready = true;
           setStatus("", "麦克风物理热噪声与声学底噪采集中（纯本地）");
-          el.monitorText.textContent = "已连接麦克风 · 采集 ADC 电路热噪声与空气声学微扰（仅本地内存采样）";
+          el.monitorText.textContent = "已连接麦克风 · 采集 ADC 电路热噪声与空气声学微扰（仅本地内存采样）。";
           loopMicMonitor();
           return true;
         } catch (err) {
@@ -2120,654 +1989,931 @@
         if (!mic.ready || !mic.analyser) return;
         mic.analyser.getFloatTimeDomainData(mic.buffer);
         let sumSq = 0;
-        for (let i = 0; i < mic.buffer.length; i++) {
-          sumSq += mic.buffer[i] * mic.buffer[i];
-        }
+        for (let i = 0; i < mic.buffer.length; i++) sumSq += mic.buffer[i] * mic.buffer[i];
         const rms = Math.sqrt(sumSq / mic.buffer.length);
         const pct = Math.min(100, Math.max(2, Math.round(rms * 420)));
-        if (state.source === "mic") {
-          el.meterFill.style.width = pct + "%";
-        }
+        if (state.source === "mic") el.meterFill.style.width = pct + "%";
         mic.rafId = requestAnimationFrame(loopMicMonitor);
       }
 
-      async function drawBatchFromMic(times) {
-        if (!mic.ready || !mic.analyser) {
-          return { error: "麦克风未就绪，请先允许权限或切换其他本地物理随机源。" };
-        }
-        const results = [];
-        mic.analyser.getFloatTimeDomainData(mic.buffer);
+      function createMicSession() {
+        let initialized = false;
         let cursor = 1;
-        let framesRead = 1;
+        let framesRead = 0;
         let silentFrames = 0;
-        const bitPool = [];
         let pendingBit = null;
+        const vnQueue = [];
 
-        async function getFreshBits(needCount) {
-          while (bitPool.length < needCount) {
-            if (cursor + 4 >= mic.buffer.length) {
-              await sleep(28);
-              mic.analyser.getFloatTimeDomainData(mic.buffer);
-              cursor = 1;
-              framesRead++;
-              let allZero = true;
-              for (let k = 0; k < mic.buffer.length; k += 16) {
-                if (mic.buffer[k] !== 0) { allZero = false; break; }
-              }
-              if (allZero) {
-                silentFrames++;
-                if (silentFrames >= 3) {
-                  return { error: "麦克风输入全为零（可能已硬件静音）。严格模式拒绝降级伪随机，请取消静音后重试。" };
+        return {
+          label: "麦克风热/声学底噪",
+          async nextBit() {
+            if (!mic.ready || !mic.analyser) {
+              return { error: "麦克风未就绪，请先允许权限或切换「CPU 时钟抖动」。" };
+            }
+            while (vnQueue.length < 2) {
+              if (!initialized || cursor + 4 >= mic.buffer.length) {
+                if (initialized) await sleep(26);
+                initialized = true;
+                mic.analyser.getFloatTimeDomainData(mic.buffer);
+                cursor = 1;
+                framesRead++;
+                let allZero = true;
+                for (let k = 0; k < mic.buffer.length; k += 16) {
+                  if (mic.buffer[k] !== 0) { allZero = false; break; }
+                }
+                if (allZero) {
+                  silentFrames++;
+                  if (silentFrames >= 3) {
+                    return { error: "麦克风输入全为零（可能已硬件静音）。严格模式拒绝降级伪随机。" };
+                  }
+                }
+                if (framesRead > 600) {
+                  return { error: "麦克风信号波动过低，无法提取足够物理比特。请检查麦克风增益。" };
                 }
               }
-              if (framesRead > times * 4 + 30) {
-                return { error: "麦克风信号波动过低，无法提取足够去偏物理比特。请检查麦克风增益。" };
-              }
-            }
-
-            const sPrev = Math.round(mic.buffer[cursor - 1] * 32768);
-            const sCurr = Math.round(mic.buffer[cursor] * 32768);
-            const diff = sCurr - sPrev;
-            if (diff !== 0) {
-              const b = Math.abs(diff) & 1;
-              if (pendingBit === null) {
-                pendingBit = b;
-              } else {
-                if (pendingBit !== b) {
-                  bitPool.push(pendingBit);
+              const sPrev = Math.round(mic.buffer[cursor - 1] * 32768);
+              const sCurr = Math.round(mic.buffer[cursor] * 32768);
+              const diff = sCurr - sPrev;
+              if (diff !== 0) {
+                const b = Math.abs(diff) & 1;
+                if (pendingBit === null) {
+                  pendingBit = b;
+                } else {
+                  if (pendingBit !== b) vnQueue.push(pendingBit);
+                  pendingBit = null;
                 }
-                pendingBit = null;
               }
+              cursor += 4;
             }
-            cursor += 4;
+            const bit = vnQueue.shift() ^ vnQueue.shift();
+            state.totalBitsConsumed++;
+            return { bit };
           }
-          const out = [];
-          for (let i = 0; i < needCount / 2; i++) {
-            out.push(bitPool.shift() ^ bitPool.shift());
-          }
-          return { bits: out };
-        }
+        };
+      }
 
-        while (results.length < times) {
-          let rejects = 0;
-          let picked = null;
-          for (let attempt = 0; attempt < 32; attempt++) {
-            const got = await getFreshBits(14);
-            if (got.error) return { error: got.error };
-            let val = 0;
-            for (const b of got.bits) val = (val << 1) | b;
-            if (val < FORTUNES.length) {
-              picked = { fortune: FORTUNES[val], bits: got.bits, val, rejects };
-              break;
-            }
-            rejects++;
+      function createEntropySession() {
+        if (state.source === "cam") return createCameraSession();
+        if (state.source === "mic") return createMicSession();
+        return createCPUJitterSession();
+      }
+
+      // Unbiased integer in [0, bound) using physical rejection sampling
+      async function sampleUnbiasedInt(session, bound) {
+        if (bound <= 1) return { value: 0, bits: [], rejects: 0 };
+        const bitWidth = Math.ceil(Math.log2(bound));
+        let rejects = 0;
+        for (let attempt = 0; attempt < 64; attempt++) {
+          let val = 0;
+          const bits = [];
+          for (let i = 0; i < bitWidth; i++) {
+            const r = await session.nextBit();
+            if (r.error) return { error: r.error };
+            bits.push(r.bit);
+            val = (val << 1) | r.bit;
           }
-          if (!picked) {
-            return { error: "麦克风 7-bit 拒绝采样重试超限，严格模式拒绝降级伪随机。" };
+          if (val < bound) {
+            return { value: val, bits, rejects };
           }
-          const tier = TIER_MAP[picked.fortune.tier];
-          const rejStr = picked.rejects > 0 ? ` · 跳过 ${picked.rejects} 次(≥100)` : "";
-          results.push({
-            fortune: picked.fortune,
-            trace: `麦克风热/声学底噪 · 第 ${framesRead} 音频帧 · 7 bit [${picked.bits.join("")}] (=${picked.val})${rejStr} → 第 ${pad2(picked.fortune.id)} 签「${picked.fortune.title}」（${tier.label}）`
+          rejects++;
+        }
+        return { error: "物理拒绝采样重试超限，请重试。严格模式拒绝降级伪随机。" };
+      }
+
+      // Unbiased Rock-Paper-Scissors move (0=Rock, 1=Scissors, 2=Paper) via 2-bit rejection sampling
+      async function sampleRPSMove(session) {
+        let rejects = 0;
+        for (let attempt = 0; attempt < 48; attempt++) {
+          const r1 = await session.nextBit();
+          if (r1.error) return { error: r1.error };
+          const r2 = await session.nextBit();
+          if (r2.error) return { error: r2.error };
+          const val = (r1.bit << 1) | r2.bit;
+          if (val < 3) {
+            state.totalRejects11 += rejects;
+            return { move: val, bits: `${r1.bit}${r2.bit}`, rejects };
+          }
+          rejects++;
+        }
+        return { error: "猜拳 2-bit 拒绝采样重试超限，严格模式拒绝降级伪随机。" };
+      }
+
+      // Play a complete single RPS match (re-throwing on ties until winner is decided)
+      async function playTrueRandomMatch(session, idA, idB, matchNo) {
+        const throws = [];
+        let matchRejects = 0;
+        let bitsStart = state.totalBitsConsumed;
+
+        for (let t = 0; t < 40; t++) {
+          const mA = await sampleRPSMove(session);
+          if (mA.error) return { error: mA.error };
+          const mB = await sampleRPSMove(session);
+          if (mB.error) return { error: mB.error };
+
+          matchRejects += mA.rejects + mB.rejects;
+          const outcome = rpsWinner(mA.move, mB.move); // 0=tie, 1=A, 2=B
+          throws.push({
+            a: mA.move,
+            b: mB.move,
+            bitsA: mA.bits,
+            bitsB: mB.bits,
+            outcome
           });
-        }
-        return { results };
-      }
 
-      // ---------- State Mutation & Persistence ----------
-      function getGroupCounts() {
-        const g = state.tierCounts.daji + state.tierCounts.zhongji + state.tierCounts.xiaoji;
-        const p = state.tierCounts.ping;
-        const b = state.tierCounts.xiaoxiong + state.tierCounts.zhongxiong + state.tierCounts.daxiong;
-        return { g, p, b };
-      }
-
-      function recordOutcome(fortune) {
-        const tier = TIER_MAP[fortune.tier];
-        state.total++;
-        state.tierCounts[fortune.tier]++;
-        state.lotCounts[fortune.id] = (state.lotCounts[fortune.id] || 0) + 1;
-
-        if (state.currentStreakGroup === tier.group) {
-          state.currentStreak++;
-        } else {
-          state.currentStreakGroup = tier.group;
-          state.currentStreak = 1;
-        }
-
-        if (tier.group === "good" && state.currentStreak > state.maxGoodStreak) {
-          state.maxGoodStreak = state.currentStreak;
-        } else if (tier.group === "neutral" && state.currentStreak > state.maxPingStreak) {
-          state.maxPingStreak = state.currentStreak;
-        } else if (tier.group === "bad" && state.currentStreak > state.maxBadStreak) {
-          state.maxBadStreak = state.currentStreak;
-        }
-
-        state.history.push(fortune.id);
-        if (state.history.length > 40) state.history.shift();
-
-        const { g, p, b } = getGroupCounts();
-        state.freqCurve.push({
-          g: Number(((g / state.total) * 100).toFixed(2)),
-          p: Number(((p / state.total) * 100).toFixed(2)),
-          b: Number(((b / state.total) * 100).toFixed(2))
-        });
-
-        if (state.freqCurve.length > 500) {
-          const compact = [];
-          for (let i = 0; i < state.freqCurve.length; i += 2) {
-            compact.push(state.freqCurve[i]);
-          }
-          compact.push(state.freqCurve[state.freqCurve.length - 1]);
-          state.freqCurve = compact;
-        }
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            total: state.total,
-            tierCounts: state.tierCounts,
-            lotCounts: state.lotCounts,
-            currentStreakGroup: state.currentStreakGroup,
-            currentStreak: state.currentStreak,
-            maxGoodStreak: state.maxGoodStreak,
-            maxPingStreak: state.maxPingStreak,
-            maxBadStreak: state.maxBadStreak,
-            history: state.history,
-            freqCurve: state.freqCurve
-          }));
-        } catch (_) {}
-      }
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return;
-          const parsed = JSON.parse(raw);
-          if (typeof parsed.total === "number" && parsed.tierCounts) {
-            state.total = parsed.total;
-            state.tierCounts = { ...emptyTierCounts(), ...parsed.tierCounts };
-            state.lotCounts = parsed.lotCounts && typeof parsed.lotCounts === "object" ? parsed.lotCounts : {};
-            state.currentStreakGroup = parsed.currentStreakGroup || null;
-            state.currentStreak = parsed.currentStreak || 0;
-            state.maxGoodStreak = parsed.maxGoodStreak || 0;
-            state.maxPingStreak = parsed.maxPingStreak || 0;
-            state.maxBadStreak = parsed.maxBadStreak || 0;
-            state.history = Array.isArray(parsed.history) ? parsed.history.filter(id => FORTUNE_BY_ID[id]).slice(-40) : [];
-            state.freqCurve = Array.isArray(parsed.freqCurve) ? parsed.freqCurve : [];
-          }
-        } catch (_) {}
-      }
-
-      // ---------- UI Rendering ----------
-      function clearEmblemTierClasses() {
-        TIERS.forEach(t => el.emblem.classList.remove(`tier-${t.key}`));
-      }
-
-      function renderFortuneStage(fortune, traceText, animate = true) {
-        el.resultMessage.classList.remove("error");
-        clearEmblemTierClasses();
-        el.emblem.classList.remove("pop");
-
-        if (animate) {
-          void el.emblem.offsetWidth;
-          el.emblem.classList.add("pop");
-        }
-
-        if (!fortune) {
-          el.lotNumBadge.textContent = `签筒 · 共 ${FORTUNES.length} 支`;
-          el.lotRankBadge.textContent = "七等吉凶";
-          el.emblemChar.textContent = "灵签";
-          el.emblemSub.textContent = "待启";
-          el.resultMessage.textContent = "点击下方按钮，从百签筒中抽取一签";
-          el.lotDetail.classList.remove("visible");
-          el.traceLine.textContent = "严格模式：物理源不可用时直接报错，绝不偷偷降级为伪随机";
-          return;
-        }
-
-        const tier = TIER_MAP[fortune.tier];
-        el.emblem.classList.add(`tier-${tier.key}`);
-        el.lotNumBadge.textContent = `第 ${pad2(fortune.id)} 签 / 100`;
-        el.lotRankBadge.textContent = `${tier.rank} · ${tier.label}`;
-        el.emblemChar.textContent = tier.label;
-        el.emblemSub.textContent = tier.rank;
-        el.resultMessage.textContent = `第 ${pad2(fortune.id)} 签 · ${fortune.title}`;
-
-        el.lotPoem.textContent = fortune.poem;
-        el.lotDesc.textContent = fortune.desc;
-        el.lotYi.textContent = fortune.yi;
-        el.lotJi.textContent = fortune.ji;
-        el.lotDetail.classList.add("visible");
-
-        if (traceText) {
-          el.traceLine.textContent = traceText;
-        }
-      }
-
-      function renderError(msg) {
-        el.resultMessage.classList.add("error");
-        el.resultMessage.textContent = msg;
-        el.traceLine.textContent = "本次未计入统计（保证记录中 100% 为本地真实物理随机数）";
-      }
-
-      function initTierGrid() {
-        const frag = document.createDocumentFragment();
-        TIERS.forEach(t => {
-          const cell = document.createElement("div");
-          cell.className = "tier-cell";
-          cell.dataset.tier = t.key;
-          cell.innerHTML = `
-            <span class="tier-pill-name">${t.label}</span>
-            <span class="tier-cell-count" id="tc-${t.key}">0</span>
-            <span class="tier-cell-pct" id="tp-${t.key}">0.0%</span>
-            <span class="tier-cell-exp">期望 ${t.expectedCount}%</span>
-            <div class="tier-bar-track"><div class="tier-bar-fill" id="tb-${t.key}" style="background:${t.color}"></div></div>
-          `;
-          frag.appendChild(cell);
-        });
-        el.tierGrid.innerHTML = "";
-        el.tierGrid.appendChild(frag);
-      }
-
-      function renderStats() {
-        const total = state.total;
-        const { g, p, b } = getGroupCounts();
-        const gPct = total > 0 ? (g / total) * 100 : 0;
-        const pPct = total > 0 ? (p / total) * 100 : 0;
-        const bPct = total > 0 ? (b / total) * 100 : 0;
-
-        el.goodCount.textContent = g.toLocaleString("zh-CN");
-        el.pingCount.textContent = p.toLocaleString("zh-CN");
-        el.badCount.textContent = b.toLocaleString("zh-CN");
-        el.goodFreq.textContent = `${gPct.toFixed(2)}%`;
-        el.pingFreq.textContent = `${pPct.toFixed(2)}%`;
-        el.badFreq.textContent = `${bPct.toFixed(2)}%`;
-
-        el.goodStreak.textContent = `最长连吉 ${state.maxGoodStreak} 次`;
-        el.pingStreak.textContent = `最长连平 ${state.maxPingStreak} 次`;
-        el.badStreak.textContent = `最长连凶 ${state.maxBadStreak} 次`;
-
-        const uniqueSeen = Object.keys(state.lotCounts).length;
-        el.totalCount.textContent = total.toLocaleString("zh-CN");
-        el.uniqueCount.textContent = String(uniqueSeen);
-        el.catalogBtn.textContent = `查看百签签谱（${uniqueSeen}/100）`;
-
-        if (state.currentStreak > 0 && state.currentStreakGroup) {
-          const gLabel = state.currentStreakGroup === "good" ? "连吉" : state.currentStreakGroup === "neutral" ? "连平" : "连凶";
-          el.currentStreakText.textContent = `当前连续：${gLabel} ${state.currentStreak} 次`;
-        } else {
-          el.currentStreakText.textContent = "当前连续：-";
-        }
-
-        // Chi-square goodness-of-fit test:
-        // >= 50 draws: full 7-tier chi-square (df = 6, min expected count = 5.0)
-        // 15..49 draws: 3-group (吉/平/凶) chi-square (df = 2)
-        if (total >= 50) {
-          let chi2 = 0;
-          for (const t of TIERS) {
-            const expected = total * (t.expectedCount / 100);
-            const obs = state.tierCounts[t.key];
-            chi2 += ((obs - expected) * (obs - expected)) / expected;
-          }
-          const pVal = chiSquarePValueEvenDf(chi2, 6);
-          const verdict = pVal >= 0.05 ? "分布正常" : "短期波动较大";
-          el.chiSquareText.textContent = `七等卡方检验：p = ${pVal.toFixed(2)}（${verdict}）`;
-        } else if (total >= 15) {
-          const eg = total * 0.43;
-          const ep = total * 0.14;
-          const eb = total * 0.43;
-          const chi2 = ((g - eg) ** 2) / eg + ((p - ep) ** 2) / ep + ((b - eb) ** 2) / eb;
-          const pVal = chiSquarePValueEvenDf(chi2, 2);
-          const verdict = pVal >= 0.05 ? "分布正常" : "短期波动较大";
-          el.chiSquareText.textContent = `三态卡方检验：p = ${pVal.toFixed(2)}（${verdict}）`;
-        } else {
-          el.chiSquareText.textContent = "卡方检验：需 ≥15 次";
-        }
-
-        // Update 7-tier cells
-        let maxTierPct = 22;
-        if (total > 0) {
-          for (const t of TIERS) {
-            const pct = (state.tierCounts[t.key] / total) * 100;
-            if (pct > maxTierPct) maxTierPct = pct;
+          if (outcome !== 0) {
+            const winnerId = outcome === 1 ? idA : idB;
+            const loserId = outcome === 1 ? idB : idA;
+            const bitsUsed = state.totalBitsConsumed - bitsStart;
+            return {
+              match: {
+                matchNo,
+                aId: idA,
+                bId: idB,
+                winnerId,
+                loserId,
+                throws,
+                ties: throws.length - 1,
+                bitsUsed,
+                rejects: matchRejects,
+                sourceLabel: session.label
+              }
+            };
           }
         }
-        TIERS.forEach(t => {
-          const c = state.tierCounts[t.key];
-          const pct = total > 0 ? (c / total) * 100 : 0;
-          document.getElementById(`tc-${t.key}`).textContent = c.toLocaleString("zh-CN");
-          document.getElementById(`tp-${t.key}`).textContent = `${pct.toFixed(1)}%`;
-          const barW = total > 0 ? Math.min(100, (pct / maxTierPct) * 100) : 0;
-          document.getElementById(`tb-${t.key}`).style.width = `${barW.toFixed(1)}%`;
-        });
-
-        // Update macro ratio bar
-        if (total === 0) {
-          el.ratioTrack.classList.add("empty");
-          el.ratioGood.style.width = "43%";
-          el.ratioPing.style.width = "14%";
-          el.ratioBad.style.width = "43%";
-        } else {
-          el.ratioTrack.classList.remove("empty");
-          el.ratioGood.style.width = `${gPct.toFixed(4)}%`;
-          el.ratioPing.style.width = `${pPct.toFixed(4)}%`;
-          el.ratioBad.style.width = `${bPct.toFixed(4)}%`;
-        }
-
-        // Render recent history chips (clickable to inspect)
-        if (state.history.length === 0) {
-          el.historyList.innerHTML = '<span class="history-empty">暂无抽签记录</span>';
-        } else {
-          const frag = document.createDocumentFragment();
-          state.history.forEach((lotId, idx) => {
-            const f = FORTUNE_BY_ID[lotId];
-            if (!f) return;
-            const tier = TIER_MAP[f.tier];
-            const btn = document.createElement("button");
-            btn.type = "button";
-            const isLatest = idx === state.history.length - 1;
-            btn.className = `history-chip tier-${f.tier}${isLatest ? " latest" : ""}`;
-            btn.innerHTML = `<span class="chip-no">#${pad2(f.id)}</span><span>${tier.label}</span>`;
-            btn.title = `第 ${pad2(f.id)} 签「${f.title}」(${tier.label}) · 点击查看签文`;
-            btn.addEventListener("click", () => {
-              renderFortuneStage(f, `历史回看 · 第 ${pad2(f.id)} 签「${f.title}」（累计抽中 ${state.lotCounts[f.id] || 0} 次）`, false);
-            });
-            frag.appendChild(btn);
-          });
-          el.historyList.innerHTML = "";
-          el.historyList.appendChild(frag);
-        }
-
-        drawFrequencyChart();
+        return { error: "单场平局次数异常超限，严格模式中止。" };
       }
 
-      function drawFrequencyChart() {
-        const canvas = el.freqChart;
-        const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const width = Math.max(200, Math.floor(rect.width));
-        const height = Math.max(120, Math.floor(rect.height));
-
-        if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-          canvas.width = width * dpr;
-          canvas.height = height * dpr;
-        }
-
-        const ctx = canvas.getContext("2d");
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, width, height);
-
-        const data = state.freqCurve;
-        el.chartEmpty.style.display = data.length === 0 ? "flex" : "none";
-        if (data.length === 0) return;
-
-        const padL = 40;
-        const padR = 14;
-        const padT = 22;
-        const padB = 20;
-        const plotW = width - padL - padR;
-        const plotH = height - padT - padB;
-        const yForPct = pct => padT + ((100 - pct) / 100) * plotH;
-
-        ctx.font = "11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
-        ctx.textAlign = "right";
-        ctx.textBaseline = "middle";
-
-        // Grid + theoretical expectation lines (43% & 14%)
-        [
-          { val: 100, dash: false, stroke: "rgba(0,0,0,0.06)", label: "100%", color: "#979186" },
-          { val: 43,  dash: true,  stroke: "rgba(200,59,43,0.38)", label: "43%",  color: "#a84438" },
-          { val: 14,  dash: true,  stroke: "rgba(143,114,54,0.38)", label: "14%", color: "#8f7236" },
-          { val: 0,   dash: false, stroke: "rgba(0,0,0,0.06)", label: "0%",   color: "#979186" }
-        ].forEach(g => {
-          const y = yForPct(g.val);
-          ctx.beginPath();
-          ctx.strokeStyle = g.stroke;
-          ctx.lineWidth = g.dash ? 1.1 : 1;
-          ctx.setLineDash(g.dash ? [4, 4] : []);
-          ctx.moveTo(padL, y);
-          ctx.lineTo(width - padR, y);
-          ctx.stroke();
-
-          ctx.fillStyle = g.color;
-          ctx.fillText(g.label, padL - 6, y);
-        });
-        ctx.setLineDash([]);
-
-        const xForIdx = idx => (data.length === 1 ? padL + plotW / 2 : padL + (idx / (data.length - 1)) * plotW);
-
-        const series = [
-          { key: "b", color: "#33485e", label: "凶" },
-          { key: "p", color: "#a57c42", label: "平" },
-          { key: "g", color: "#c83b2b", label: "吉" }
+      // ============================================================
+      // PHASE 1 RENDERING: 128-Character Roster & Selection
+      // ============================================================
+      function renderFactionPills() {
+        const defs = [
+          { key: "all", label: "全部 (128)" },
+          ...FACTIONS.map(f => ({ key: f.name, label: `${f.name} (16)` }))
         ];
-
-        series.forEach(s => {
-          ctx.beginPath();
-          data.forEach((pt, i) => {
-            const x = xForIdx(i);
-            const y = yForPct(pt[s.key]);
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          });
-          ctx.strokeStyle = s.color;
-          ctx.lineWidth = 1.9;
-          ctx.lineJoin = "round";
-          ctx.lineCap = "round";
-          ctx.stroke();
-
-          const lastX = xForIdx(data.length - 1);
-          const lastY = yForPct(data[data.length - 1][s.key]);
-          ctx.beginPath();
-          ctx.arc(lastX, lastY, 3.2, 0, Math.PI * 2);
-          ctx.fillStyle = s.color;
-          ctx.fill();
-          ctx.lineWidth = 1.2;
-          ctx.strokeStyle = "#ffffff";
-          ctx.stroke();
-        });
-
-        const latest = data[data.length - 1];
-        ctx.textAlign = "right";
-        ctx.fillStyle = "#c83b2b";
-        ctx.fillText(`吉 ${latest.g.toFixed(1)}%`, width - padR - 134, 11);
-        ctx.fillStyle = "#8f7236";
-        ctx.fillText(`平 ${latest.p.toFixed(1)}%`, width - padR - 68, 11);
-        ctx.fillStyle = "#33485e";
-        ctx.fillText(`凶 ${latest.b.toFixed(1)}%`, width - padR, 11);
-      }
-
-      // ---------- Catalog Modal ----------
-      function renderCatalogModal() {
-        const uniqueSeen = Object.keys(state.lotCounts).length;
-        el.catalogModalTitle.textContent = `百签签谱（共 100 支 · 已抽中 ${uniqueSeen} 支）`;
-
-        const filterDefs = [
-          { key: "all", label: "全部 (100)" },
-          { key: "seen", label: `已抽中 (${uniqueSeen})` },
-          ...TIERS.map(t => ({ key: t.key, label: `${t.label} (${t.expectedCount})` }))
-        ];
-
-        el.catalogFilters.innerHTML = "";
-        filterDefs.forEach(f => {
+        el.factionPills.innerHTML = "";
+        defs.forEach(d => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = "filter-btn" + (state.catalogFilter === f.key ? " active" : "");
-          btn.textContent = f.label;
+          btn.className = "faction-pill" + (state.factionFilter === d.key ? " active" : "");
+          btn.textContent = d.label;
           btn.addEventListener("click", () => {
-            state.catalogFilter = f.key;
-            renderCatalogModal();
+            state.factionFilter = d.key;
+            renderFactionPills();
+            renderRosterGrid();
           });
-          el.catalogFilters.appendChild(btn);
+          el.factionPills.appendChild(btn);
+        });
+      }
+
+      function renderRosterGrid() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = CHARACTERS.filter(c => {
+          if (state.factionFilter !== "all" && c.faction !== state.factionFilter) return false;
+          if (!q) return true;
+          return (
+            c.name.toLowerCase().includes(q) ||
+            c.faction.toLowerCase().includes(q) ||
+            c.bio.toLowerCase().includes(q) ||
+            pad3(c.id).includes(q)
+          );
         });
 
-        const list = FORTUNES.filter(f => {
-          if (state.catalogFilter === "all") return true;
-          if (state.catalogFilter === "seen") return Boolean(state.lotCounts[f.id]);
-          return f.tier === state.catalogFilter;
-        });
-
+        el.rosterCountLabel.textContent = `显示 ${filtered.length} / 128 位角色`;
         const frag = document.createDocumentFragment();
-        if (list.length === 0) {
-          const empty = document.createElement("p");
-          empty.style.gridColumn = "1 / -1";
-          empty.style.textAlign = "center";
-          empty.style.color = "var(--text-soft)";
-          empty.style.padding = "28px 0";
-          empty.textContent = "该分类下暂无已抽中签支，快去抽几签吧。";
-          frag.appendChild(empty);
-        } else {
-          list.forEach(f => {
-            const tier = TIER_MAP[f.tier];
-            const hits = state.lotCounts[f.id] || 0;
-            const card = document.createElement("article");
-            card.className = "catalog-card" + (hits > 0 ? " seen" : "");
-            card.innerHTML = `
-              <div class="catalog-card-top">
-                <div class="catalog-card-title">
-                  <span class="catalog-no">#${pad2(f.id)}</span>
-                  <span class="catalog-tier tier-${f.tier}">${tier.label}</span>
-                  <span>${f.title}</span>
-                </div>
-                <span class="catalog-count${hits > 0 ? " hit" : ""}">${hits > 0 ? `已抽 ${hits} 次` : "未抽中"}</span>
-              </div>
-              <p class="catalog-poem">${f.poem}</p>
-              <p class="catalog-desc">${f.desc}</p>
-              <p class="catalog-yiji">宜：${f.yi} ｜ 忌：${f.ji}</p>
-            `;
-            frag.appendChild(card);
-          });
+        filtered.forEach(c => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "char-card" + (state.selectedCharId === c.id ? " selected" : "");
+          btn.title = `#${pad3(c.id)} ${c.name}（${c.faction}）· ${c.bio}`;
+          btn.innerHTML = `
+            <span class="char-emoji">${c.emoji}</span>
+            <span class="char-meta">
+              <span class="char-name-line">
+                <span class="char-no">#${pad3(c.id)}</span>
+                <span class="char-name">${c.name}</span>
+              </span>
+              <span class="char-faction">${c.faction}</span>
+            </span>
+          `;
+          btn.addEventListener("click", () => selectCharacter(c.id));
+          frag.appendChild(btn);
+        });
+        el.rosterGrid.innerHTML = "";
+        el.rosterGrid.appendChild(frag);
+      }
+
+      function selectCharacter(charId, traceNote = "") {
+        state.selectedCharId = charId;
+        const c = CHAR_BY_ID[charId];
+        el.selectedBanner.classList.add("ready");
+        el.selectedAvatar.textContent = c.emoji;
+        el.selectedName.textContent = `#${pad3(c.id)} ${c.name}`;
+        el.selectedFactionBadge.textContent = c.faction;
+        el.selectedFactionBadge.style.display = "inline-block";
+        el.selectedBio.textContent = c.bio + (state.bracketShuffled ? "（签表已真随机洗牌）" : "（默认跨阵营混战签表）");
+        el.startTournamentBtn.disabled = false;
+        if (traceNote) {
+          el.selectTrace.textContent = traceNote;
         }
-        el.catalogBody.innerHTML = "";
-        el.catalogBody.appendChild(frag);
+        renderRosterGrid();
       }
 
-      function openCatalog() {
-        renderCatalogModal();
-        el.catalogModal.classList.add("open");
-      }
-
-      function closeCatalog() {
-        el.catalogModal.classList.remove("open");
-      }
-
-      // ---------- User Actions ----------
-      function setBusy(flag) {
-        state.busy = flag;
-        el.drawBtn.disabled = flag;
-        el.draw10Btn.disabled = flag;
-        el.draw100Btn.disabled = flag;
-        el.resetBtn.disabled = flag;
-      }
-
-      async function handleDraw(times = 1) {
+      async function handleRandomPickCharacter() {
         if (state.busy) return;
         setBusy(true);
         try {
-          if (state.source === "cam" || state.source === "mic") {
-            if (times > 1) {
-              el.resultMessage.classList.remove("error");
-              el.resultMessage.textContent = `正在采集 ${times} 组独立物理传感器样本...`;
-            }
-            const out = state.source === "cam"
-              ? await drawBatchFromCamera(times)
-              : await drawBatchFromMic(times);
-
-            if (out.error) {
-              renderError(out.error);
-              return;
-            }
-            let bGood = 0, bPing = 0, bBad = 0;
-            for (const r of out.results) {
-              recordOutcome(r.fortune);
-              const g = TIER_MAP[r.fortune.tier].group;
-              if (g === "good") bGood++;
-              else if (g === "neutral") bPing++;
-              else bBad++;
-            }
-            const last = out.results[out.results.length - 1];
-            const trace = times === 1
-              ? last.trace
-              : `连抽 ${times} 次完成（本批吉 ${bGood} / 平 ${bPing} / 凶 ${bBad}）· 末次：${last.trace}`;
-            renderFortuneStage(last.fortune, trace, true);
-            renderStats();
-            saveState();
+          const session = createEntropySession();
+          // 128 = 2^7 -> exact 7 physical bits, zero rejection!
+          const res = await sampleUnbiasedInt(session, 128);
+          updateEntropyCounter();
+          if (res.error) {
+            el.selectTrace.textContent = res.error;
             return;
           }
-
-          // CPU Physical Timing Jitter (default offline source)
-          if (times === 1) {
-            const res = drawOneFromCPUJitter();
-            if (res.error) {
-              renderError(res.error);
-              return;
-            }
-            recordOutcome(res.fortune);
-            renderFortuneStage(res.fortune, res.trace, true);
-            renderStats();
-            saveState();
-          } else {
-            let bGood = 0, bPing = 0, bBad = 0;
-            let lastRes = null;
-            const chunkSize = 5;
-
-            for (let i = 0; i < times; i++) {
-              const res = drawOneFromCPUJitter();
-              if (res.error) {
-                renderError(res.error);
-                break;
-              }
-              recordOutcome(res.fortune);
-              const g = TIER_MAP[res.fortune.tier].group;
-              if (g === "good") bGood++;
-              else if (g === "neutral") bPing++;
-              else bBad++;
-              lastRes = res;
-
-              if ((i + 1) % chunkSize === 0 && i + 1 < times) {
-                el.resultMessage.classList.remove("error");
-                el.resultMessage.textContent = `正在采集物理抖动抽签（${i + 1} / ${times}）...`;
-                renderStats();
-                await sleep(0);
-              }
-            }
-
-            if (lastRes) {
-              const done = bGood + bPing + bBad;
-              renderFortuneStage(
-                lastRes.fortune,
-                `连抽 ${done} 次完成（本批吉 ${bGood} / 平 ${bPing} / 凶 ${bBad}）· 末次：${lastRes.trace}`,
-                true
-              );
-              renderStats();
-              saveState();
-            }
-          }
+          const picked = CHARACTERS[res.value];
+          selectCharacter(
+            picked.id,
+            `${session.label} · 7 bit [${res.bits.join("")}] (=${res.value}) → 为你选中 #${pad3(picked.id)} ${picked.emoji} ${picked.name}（${picked.faction}）`
+          );
         } finally {
           setBusy(false);
         }
       }
 
-      function handleReset() {
+      async function handleShuffleBracket() {
         if (state.busy) return;
-        state.total = 0;
-        state.tierCounts = emptyTierCounts();
-        state.lotCounts = {};
-        state.currentStreakGroup = null;
-        state.currentStreak = 0;
-        state.maxGoodStreak = 0;
-        state.maxPingStreak = 0;
-        state.maxBadStreak = 0;
-        state.history = [];
-        state.freqCurve = [];
-        saveState();
-        renderFortuneStage(null, "", false);
-        renderStats();
+        setBusy(true);
+        el.selectTrace.textContent = "正在采集本地物理比特执行 128 人无偏 Fisher-Yates 洗牌...";
+        try {
+          const session = createEntropySession();
+          const arr = CHARACTERS.map(c => c.id);
+          const bitsBefore = state.totalBitsConsumed;
+          for (let i = arr.length - 1; i > 0; i--) {
+            const res = await sampleUnbiasedInt(session, i + 1);
+            if (res.error) {
+              el.selectTrace.textContent = res.error;
+              return;
+            }
+            const j = res.value;
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+            if (i % 16 === 0) {
+              updateEntropyCounter();
+              await sleep(0);
+            }
+          }
+          state.initialOrder = arr;
+          state.bracketShuffled = true;
+          updateEntropyCounter();
+          const spent = state.totalBitsConsumed - bitsBefore;
+          el.selectTrace.textContent = `签表洗牌完成！消耗 ${spent} bit ${session.label} 物理噪声，128 位选手首轮对阵已完全打乱。`;
+          if (state.selectedCharId) selectCharacter(state.selectedCharId);
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      // ============================================================
+      // PHASE 2: TOURNAMENT ENGINE & ROUND-BY-ROUND SETTLEMENT
+      // ============================================================
+      function startNewTournament() {
+        if (!state.selectedCharId || state.busy) return;
+        state.phase = "arena";
+        state.autoRunning = false;
+        state.currentRoundIdx = 0;
+        state.viewingRoundIdx = 0;
+        state.survivors = [...state.initialOrder];
+        state.rounds = [];
+        state.championId = null;
+        state.playerEliminatedRound = null;
+        state.playerEliminatedBy = null;
+        state.matchFilter = "all";
+        state.matchSearch = "";
+        state.totalThrows = 0;
+        state.throwCounts = [0, 0, 0];
+        state.totalTies = 0;
+        state.longestTieMatch = null;
+        el.matchSearch.value = "";
+
+        el.selectPanel.classList.add("hidden");
+        el.arenaPanel.classList.remove("hidden");
+        el.settlementSection.style.display = "none";
+        el.championSummary.style.display = "none";
+        el.nextPreview.classList.add("hidden");
+
+        renderArenaHeader();
+        renderStepper();
+        renderPreRoundSpotlight();
+        // Directly kick off Round 1 (128 进 64) and settle it!
+        executeCurrentRound();
+      }
+
+      function backToSelect() {
+        if (state.busy) return;
+        state.autoRunning = false;
+        state.phase = "select";
+        el.arenaPanel.classList.add("hidden");
+        el.selectPanel.classList.remove("hidden");
+      }
+
+      function renderArenaHeader() {
+        const player = CHAR_BY_ID[state.selectedCharId];
+        if (state.championId !== null) {
+          const champ = CHAR_BY_ID[state.championId];
+          el.arenaTitle.textContent = `赛事圆满收官 · 总冠军：${champ.emoji} ${champ.name}`;
+          el.arenaSub.textContent = `你的本命选手：#${pad3(player.id)} ${player.emoji} ${player.name} · 7 轮共 127 场真随机猜拳全部结算完毕`;
+        } else {
+          const rInfo = ROUND_NAMES[state.currentRoundIdx];
+          el.arenaTitle.textContent = rInfo.full;
+          const aliveText = state.playerEliminatedRound === null
+            ? "仍在冲冠中"
+            : `已止步 ${ROUND_NAMES[state.playerEliminatedRound].stage}（观战模式）`;
+          el.arenaSub.textContent = `本命选手：#${pad3(player.id)} ${player.emoji} ${player.name}（${aliveText}）· 当前剩余 ${state.survivors.length} 位选手`;
+        }
+      }
+
+      function renderStepper() {
+        el.stepper.innerHTML = "";
+        ROUND_NAMES.forEach((r, idx) => {
+          const isDone = idx < state.rounds.length;
+          const isCurrent = idx === state.currentRoundIdx && state.championId === null;
+          const isViewing = isDone && idx === state.viewingRoundIdx && state.rounds.length > 0;
+          const node = document.createElement("button");
+          node.type = "button";
+          node.className = "step-node"
+            + (isDone ? " done clickable" : "")
+            + (isCurrent ? " current" : "")
+            + (isViewing ? " viewing" : "");
+          node.innerHTML = `
+            <span class="step-name">${r.name}</span>
+            <span class="step-sub">${isDone ? "已结算" : isCurrent ? `${r.matches} 场待战` : `${r.matches} 场`}</span>
+          `;
+          if (isDone) {
+            node.title = `点击查看「${r.full}」结算明细`;
+            node.addEventListener("click", () => {
+              state.viewingRoundIdx = idx;
+              renderStepper();
+              renderSettlementView(idx);
+            });
+          } else {
+            node.disabled = true;
+          }
+          el.stepper.appendChild(node);
+        });
+      }
+
+      function findPlayerUpcomingPair() {
+        const idx = state.survivors.indexOf(state.selectedCharId);
+        if (idx === -1) return null;
+        const pairStart = idx % 2 === 0 ? idx : idx - 1;
+        return {
+          a: CHAR_BY_ID[state.survivors[pairStart]],
+          b: CHAR_BY_ID[state.survivors[pairStart + 1]],
+          matchNo: Math.floor(pairStart / 2) + 1
+        };
+      }
+
+      function buildFighterHTML(c, extraClass = "", tagOverride = "") {
+        const isYou = c.id === state.selectedCharId;
+        const tag = tagOverride || (isYou ? "★ 你的本命角色" : `#${pad3(c.id)} · ${c.faction}`);
+        return `
+          <div class="duel-fighter ${extraClass}">
+            <span class="duel-fighter-emoji">${c.emoji}</span>
+            <span class="duel-fighter-name">${c.name}</span>
+            <span class="duel-fighter-tag">${tag}</span>
+          </div>
+        `;
+      }
+
+      function renderPreRoundSpotlight() {
+        const rInfo = ROUND_NAMES[state.currentRoundIdx];
+        el.spotlightCard.className = "spotlight-card";
+        el.spotlightMsg.classList.remove("error");
+        el.nextPreview.classList.add("hidden");
+        el.progressWrap.classList.remove("visible");
+
+        const pair = findPlayerUpcomingPair();
+        if (pair) {
+          el.spotlightKicker.textContent = `${rInfo.full} · 第 ${pair.matchNo} 场（你的本命对阵）`;
+          el.duelStage.innerHTML = `
+            ${buildFighterHTML(pair.a)}
+            <div class="duel-vs">
+              <span class="vs-badge">VS</span>
+              <span class="throw-pill">✊ / ✌️ / 🖐️ 待出拳</span>
+            </div>
+            ${buildFighterHTML(pair.b)}
+          `;
+          el.spotlightMsg.textContent = `准备就绪！正在启动「${rInfo.name}」（共 ${rInfo.matches} 场真随机猜拳）`;
+        } else {
+          const player = CHAR_BY_ID[state.selectedCharId];
+          const killer = CHAR_BY_ID[state.playerEliminatedBy];
+          const firstA = CHAR_BY_ID[state.survivors[0]];
+          const firstB = CHAR_BY_ID[state.survivors[1]];
+          el.spotlightKicker.textContent = `${rInfo.full} · 观战席（剩余 ${state.survivors.length} 强）`;
+          el.duelStage.innerHTML = `
+            ${buildFighterHTML(firstA, "", "焦点战 · 选手 A")}
+            <div class="duel-vs">
+              <span class="vs-badge">VS</span>
+              <span class="throw-pill">共 ${rInfo.matches} 场待决</span>
+            </div>
+            ${buildFighterHTML(firstB, "", "焦点战 · 选手 B")}
+          `;
+          el.spotlightMsg.textContent = `你的本命 ${player.emoji}${player.name} 已止步 ${ROUND_NAMES[state.playerEliminatedRound].stage}（败于 ${killer.emoji}${killer.name}），可继续推进决出总冠军`;
+        }
+
+        el.spotlightTrace.textContent = `当前随机源：${state.source === "jitter" ? "CPU 时钟抖动" : state.source === "cam" ? "摄像头光子噪声" : "麦克风热噪声"} · 每次出拳采用 2-bit 无偏拒绝采样`;
+
+        el.runRoundBtn.classList.remove("hidden");
+        el.runRoundBtn.disabled = false;
+        el.runRoundBtn.textContent = `开始 ${rInfo.name}（${rInfo.matches} 场）`;
+        el.autoRunBtn.classList.remove("hidden");
+        el.autoRunBtn.disabled = false;
+        el.autoRunBtn.textContent = "自动逐轮打至冠军";
+      }
+
+      function renderPostRoundSpotlight(roundData) {
+        el.progressWrap.classList.remove("visible");
+        el.spotlightMsg.classList.remove("error");
+
+        // Final champion crowned!
+        if (state.championId !== null) {
+          const champ = CHAR_BY_ID[state.championId];
+          const finalMatch = roundData.matches[0];
+          const runnerUp = CHAR_BY_ID[finalMatch.loserId];
+          const isPlayerChamp = champ.id === state.selectedCharId;
+
+          el.spotlightCard.className = "spotlight-card state-champion";
+          el.nextPreview.classList.add("hidden");
+          el.spotlightKicker.textContent = isPlayerChamp
+            ? "👑 天选之人！你的本命角色夺得 128 强总冠军！"
+            : "🏆 128 强真随机猜拳总冠军诞生！";
+
+          const seqHtml = finalMatch.throws.map((t, i) => {
+            const cls = t.outcome === 0 ? "tie" : "decided";
+            const label = t.outcome === 0 ? `第${i + 1}局 平` : "决胜局";
+            return `<span class="throw-pill ${cls}">${label}：${MOVES[t.a].emoji} vs ${MOVES[t.b].emoji}</span>`;
+          }).join("");
+
+          const aIsWin = finalMatch.winnerId === finalMatch.aId;
+          el.duelStage.innerHTML = `
+            ${buildFighterHTML(CHAR_BY_ID[finalMatch.aId], aIsWin ? "is-winner" : "is-loser", aIsWin ? "🏆 总冠军" : "🥈 亚军")}
+            <div class="duel-vs">
+              <span class="vs-badge">2 进 1 决赛</span>
+              <div class="throw-sequence">${seqHtml}</div>
+            </div>
+            ${buildFighterHTML(CHAR_BY_ID[finalMatch.bId], !aIsWin ? "is-winner" : "is-loser", !aIsWin ? "🏆 总冠军" : "🥈 亚军")}
+          `;
+
+          if (isPlayerChamp) {
+            el.spotlightMsg.textContent = `不可思议！${champ.emoji} ${champ.name} 连胜 7 轮击败 ${runnerUp.emoji} ${runnerUp.name} 登顶总冠军（纯物理概率 1/128 = 0.78%）！`;
+          } else {
+            const player = CHAR_BY_ID[state.selectedCharId];
+            const playerNote = state.playerEliminatedRound === 6
+              ? `你的本命 ${player.emoji}${player.name} 遗憾获得亚军！`
+              : `你的本命 ${player.emoji}${player.name} 最终止步 ${ROUND_NAMES[state.playerEliminatedRound].stage}。`;
+            el.spotlightMsg.textContent = `${champ.emoji} ${champ.name} 击败 ${runnerUp.emoji} ${runnerUp.name} 夺冠！${playerNote}`;
+          }
+          el.spotlightTrace.textContent = `2 进 1 决赛物理校验 · ${finalMatch.sourceLabel} · 消耗 ${finalMatch.bitsUsed} bit（跳过11: ${finalMatch.rejects} 次）· 决胜出拳 [${finalMatch.throws[finalMatch.throws.length - 1].bitsA}] vs [${finalMatch.throws[finalMatch.throws.length - 1].bitsB}]`;
+
+          el.runRoundBtn.classList.add("hidden");
+          el.autoRunBtn.classList.add("hidden");
+          return;
+        }
+
+        // Intermediate round settlement spotlight
+        const rInfo = ROUND_NAMES[roundData.roundIdx];
+        const nextInfo = ROUND_NAMES[roundData.roundIdx + 1];
+        const pMatch = roundData.playerMatch;
+
+        if (pMatch) {
+          const won = pMatch.winnerId === state.selectedCharId;
+          const opp = CHAR_BY_ID[won ? pMatch.loserId : pMatch.winnerId];
+          const me = CHAR_BY_ID[state.selectedCharId];
+          el.spotlightCard.className = `spotlight-card ${won ? "state-win" : "state-lose"}`;
+          el.spotlightKicker.textContent = won
+            ? `🎉 ${rInfo.name} 结算 · 晋级 ${nextInfo.stage === "亚军" ? "总决赛" : nextInfo.stage}！`
+            : `💨 ${rInfo.name} 结算 · 止步 ${rInfo.stage}`;
+
+          const seqHtml = pMatch.throws.map((t, i) => {
+            const cls = t.outcome === 0 ? "tie" : "decided";
+            const prefix = t.outcome === 0 ? `平局#${i + 1} ` : "";
+            return `<span class="throw-pill ${cls}">${prefix}${MOVES[t.a].emoji} vs ${MOVES[t.b].emoji}</span>`;
+          }).join("");
+
+          const aWon = pMatch.winnerId === pMatch.aId;
+          el.duelStage.innerHTML = `
+            ${buildFighterHTML(CHAR_BY_ID[pMatch.aId], aWon ? "is-winner" : "is-loser")}
+            <div class="duel-vs">
+              <span class="vs-badge">${pMatch.ties > 0 ? `${pMatch.ties} 次加赛` : "一拳定胜"}</span>
+              <div class="throw-sequence">${seqHtml}</div>
+            </div>
+            ${buildFighterHTML(CHAR_BY_ID[pMatch.bId], !aWon ? "is-winner" : "is-loser")}
+          `;
+
+          const lastT = pMatch.throws[pMatch.throws.length - 1];
+          const myMove = pMatch.aId === state.selectedCharId ? MOVES[lastT.a] : MOVES[lastT.b];
+          const oppMove = pMatch.aId === state.selectedCharId ? MOVES[lastT.b] : MOVES[lastT.a];
+
+          el.spotlightMsg.textContent = won
+            ? `${me.emoji} ${me.name} 以 ${myMove.emoji}${myMove.name} 击败 ${opp.emoji} ${opp.name} 的 ${oppMove.emoji}${oppMove.name}，成功晋级！`
+            : `${me.emoji} ${me.name}（${myMove.emoji}${myMove.name}）不敌 ${opp.emoji} ${opp.name}（${oppMove.emoji}${oppMove.name}），遗憾出局，可继续观战决出总冠军。`;
+
+          el.spotlightTrace.textContent = `你的对局物理证明 · ${pMatch.sourceLabel} · 消耗 ${pMatch.bitsUsed} bit（跳过11: ${pMatch.rejects} 次）· 末局位 [${lastT.bitsA}] vs [${lastT.bitsB}]`;
+        } else {
+          // Player was eliminated earlier -> highlight most intense match of this round
+          const featured = roundData.longestTieMatch || roundData.matches[0];
+          const aWon = featured.winnerId === featured.aId;
+          el.spotlightCard.className = "spotlight-card";
+          el.spotlightKicker.textContent = `${rInfo.name} 结算完毕 · 本轮焦点战`;
+
+          const seqHtml = featured.throws.map((t, i) => {
+            const cls = t.outcome === 0 ? "tie" : "decided";
+            return `<span class="throw-pill ${cls}">${t.outcome === 0 ? `平#${i + 1} ` : ""}${MOVES[t.a].emoji} vs ${MOVES[t.b].emoji}</span>`;
+          }).join("");
+
+          el.duelStage.innerHTML = `
+            ${buildFighterHTML(CHAR_BY_ID[featured.aId], aWon ? "is-winner" : "is-loser")}
+            <div class="duel-vs">
+              <span class="vs-badge">${featured.ties > 0 ? `最胶着 · ${featured.ties} 连平` : "焦点对决"}</span>
+              <div class="throw-sequence">${seqHtml}</div>
+            </div>
+            ${buildFighterHTML(CHAR_BY_ID[featured.bId], !aWon ? "is-winner" : "is-loser")}
+          `;
+          const w = CHAR_BY_ID[featured.winnerId];
+          el.spotlightMsg.textContent = `${rInfo.name} 全部 ${roundData.matches.length} 场结算完毕，${roundData.matches.length} 位晋级者已产生（焦点战 ${w.emoji}${w.name} 胜出）`;
+          el.spotlightTrace.textContent = `本轮共消耗 ${roundData.bitsUsed} bit 本地物理噪声 · 产生 ${roundData.ties} 次平局加赛`;
+        }
+
+        // Next round matchup preview for surviving player
+        const upcoming = findPlayerUpcomingPair();
+        if (upcoming) {
+          const nextOpp = upcoming.a.id === state.selectedCharId ? upcoming.b : upcoming.a;
+          el.nextPreview.innerHTML = `下轮预告（${nextInfo.name} · 第 ${upcoming.matchNo} 场）：你的对手是 <strong>${nextOpp.emoji} ${nextOpp.name}</strong>（${nextOpp.faction}）`;
+          el.nextPreview.classList.remove("hidden");
+        } else {
+          el.nextPreview.innerHTML = `下一轮：<strong>${nextInfo.full}</strong>（剩余 ${state.survivors.length} 位选手继续角逐总冠军）`;
+          el.nextPreview.classList.remove("hidden");
+        }
+
+        // Direct 1-click primary action to run & settle the next round immediately!
+        el.runRoundBtn.classList.remove("hidden");
+        el.runRoundBtn.disabled = false;
+        el.runRoundBtn.textContent = state.currentRoundIdx === 6
+          ? "进行巅峰决赛：2 进 1（决出总冠军） →"
+          : `进行下一轮：${nextInfo.name}（${nextInfo.matches} 场） →`;
+
+        el.autoRunBtn.classList.remove("hidden");
+        el.autoRunBtn.disabled = false;
+        el.autoRunBtn.textContent = state.autoRunning ? "停止自动推进" : "自动逐轮打至冠军";
+      }
+
+      function renderSettlementView(roundIdx) {
+        const rd = state.rounds[roundIdx];
+        if (!rd) return;
+        el.settlementSection.style.display = "flex";
+        const rInfo = ROUND_NAMES[roundIdx];
+        el.settlementTitle.textContent = `${rInfo.full} · 轮次结算`;
+        el.settlementMeta.textContent = `随机源：${rd.sourceLabel} · 消耗 ${rd.bitsUsed.toLocaleString("zh-CN")} bit（跳过11: ${rd.rejects} 次）`;
+
+        const totalThrows = rd.throwCounts[0] + rd.throwCounts[1] + rd.throwCounts[2];
+        const longestText = rd.longestTieMatch && rd.longestTieMatch.ties > 0
+          ? `${CHAR_BY_ID[rd.longestTieMatch.aId].name} vs ${CHAR_BY_ID[rd.longestTieMatch.bId].name}（${rd.longestTieMatch.ties} 连平）`
+          : "本轮无平局加赛";
+
+        el.settlementGrid.innerHTML = `
+          <div class="mini-stat">
+            <span class="mini-stat-label">本轮晋级 / 淘汰</span>
+            <span class="mini-stat-val">${rd.matches.length} 胜 / ${rd.matches.length} 负</span>
+            <span class="mini-stat-sub">共完成 ${rd.matches.length} 场对决</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">本轮总出拳数</span>
+            <span class="mini-stat-val">${totalThrows} 次</span>
+            <span class="mini-stat-sub">平局加赛 ${rd.ties} 局</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">本轮物理比特</span>
+            <span class="mini-stat-val">${rd.bitsUsed.toLocaleString("zh-CN")} bit</span>
+            <span class="mini-stat-sub">拒绝采样跳过(11) ${rd.rejects} 次</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">最胶着拉锯战</span>
+            <span class="mini-stat-val" style="font-size:0.86rem; line-height:1.35;">${longestText}</span>
+            <span class="mini-stat-sub">每场均独立采样</span>
+          </div>
+        `;
+
+        const pRock = totalThrows > 0 ? (rd.throwCounts[0] / totalThrows) * 100 : 33.33;
+        const pScis = totalThrows > 0 ? (rd.throwCounts[1] / totalThrows) * 100 : 33.33;
+        const pPapr = totalThrows > 0 ? (rd.throwCounts[2] / totalThrows) * 100 : 33.34;
+        el.barRock.style.width = `${pRock.toFixed(2)}%`;
+        el.barScissors.style.width = `${pScis.toFixed(2)}%`;
+        el.barPaper.style.width = `${pPapr.toFixed(2)}%`;
+
+        let chiNote = "";
+        if (totalThrows >= 15) {
+          const exp = totalThrows / 3;
+          const chi2 = rd.throwCounts.reduce((acc, c) => acc + ((c - exp) ** 2) / exp, 0);
+          const pVal = chiSquarePValueDf2(chi2);
+          chiNote = ` · 卡方 p = ${pVal.toFixed(2)}（${pVal >= 0.05 ? "均匀正常" : "小样本波动"}）`;
+        }
+        el.rpsLegend.innerHTML = `
+          <span>本轮三拳统计（理论各 33.3%${chiNote}）</span>
+          <span>✊ 石头 ${rd.throwCounts[0]} (${pRock.toFixed(1)}%) · ✌️ 剪刀 ${rd.throwCounts[1]} (${pScis.toFixed(1)}%) · 🖐️ 布 ${rd.throwCounts[2]} (${pPapr.toFixed(1)}%)</span>
+        `;
+
+        renderMatchFilters(rd);
+        renderMatchList(rd);
+      }
+
+      function renderMatchFilters(rd) {
+        const tieMatches = rd.matches.filter(m => m.ties > 0).length;
+        const hasPlayer = Boolean(rd.playerMatch);
+        const defs = [
+          { key: "all", label: `全部对局 (${rd.matches.length})` },
+          ...(hasPlayer ? [{ key: "player", label: "我的对局 (1)" }] : []),
+          { key: "ties", label: `含平局加赛 (${tieMatches})` }
+        ];
+        if (state.matchFilter === "player" && !hasPlayer) state.matchFilter = "all";
+
+        el.matchFilters.innerHTML = "";
+        defs.forEach(d => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "faction-pill" + (state.matchFilter === d.key ? " active" : "");
+          btn.textContent = d.label;
+          btn.addEventListener("click", () => {
+            state.matchFilter = d.key;
+            renderMatchFilters(rd);
+            renderMatchList(rd);
+          });
+          el.matchFilters.appendChild(btn);
+        });
+      }
+
+      function renderMatchList(rd) {
+        const q = state.matchSearch.trim().toLowerCase();
+        const filtered = rd.matches.filter(m => {
+          if (state.matchFilter === "player" && m.aId !== state.selectedCharId && m.bId !== state.selectedCharId) return false;
+          if (state.matchFilter === "ties" && m.ties === 0) return false;
+          if (!q) return true;
+          const a = CHAR_BY_ID[m.aId];
+          const b = CHAR_BY_ID[m.bId];
+          return a.name.toLowerCase().includes(q) || b.name.toLowerCase().includes(q);
+        });
+
+        // Sort player's own match to top in "all" view for convenience
+        filtered.sort((m1, m2) => {
+          const p1 = m1.aId === state.selectedCharId || m1.bId === state.selectedCharId ? 0 : 1;
+          const p2 = m2.aId === state.selectedCharId || m2.bId === state.selectedCharId ? 0 : 1;
+          return p1 - p2 || m1.matchNo - m2.matchNo;
+        });
+
+        const frag = document.createDocumentFragment();
+        if (filtered.length === 0) {
+          const p = document.createElement("p");
+          p.style.gridColumn = "1 / -1";
+          p.style.textAlign = "center";
+          p.style.padding = "20px 0";
+          p.style.color = "var(--text-soft)";
+          p.textContent = "没有符合筛选条件的对局";
+          frag.appendChild(p);
+        } else {
+          filtered.forEach(m => {
+            const a = CHAR_BY_ID[m.aId];
+            const b = CHAR_BY_ID[m.bId];
+            const aWon = m.winnerId === m.aId;
+            const involvesPlayer = m.aId === state.selectedCharId || m.bId === state.selectedCharId;
+
+            const card = document.createElement("article");
+            card.className = "match-card" + (involvesPlayer ? " involves-player" : "");
+
+            const throwsHtml = m.throws.map(t => {
+              const sep = t.outcome === 0 ? "=" : t.outcome === 1 ? ">" : "<";
+              return `<span class="mini-throw${t.outcome === 0 ? " tie" : ""}">${MOVES[t.a].emoji}${sep}${MOVES[t.b].emoji}</span>`;
+            }).join("");
+
+            const lastT = m.throws[m.throws.length - 1];
+            card.innerHTML = `
+              <div class="match-top">
+                <span>第 ${m.matchNo} 场${m.ties > 0 ? ` · ${m.ties} 次平局加赛` : ""}</span>
+                <span>${m.bitsUsed} bit</span>
+              </div>
+              <div class="match-pair">
+                <div class="match-side ${aWon ? "winner" : "loser"}">
+                  <span class="ms-emoji">${a.emoji}</span>
+                  <span class="ms-name">${a.name}</span>
+                  ${a.id === state.selectedCharId ? '<span class="ms-you">你</span>' : ""}
+                  ${aWon ? '<span class="ms-win-mark">胜</span>' : ""}
+                </div>
+                <div class="match-throws">${throwsHtml}</div>
+                <div class="match-side right ${!aWon ? "winner" : "loser"}">
+                  ${!aWon ? '<span class="ms-win-mark">胜</span>' : ""}
+                  ${b.id === state.selectedCharId ? '<span class="ms-you">你</span>' : ""}
+                  <span class="ms-name">${b.name}</span>
+                  <span class="ms-emoji">${b.emoji}</span>
+                </div>
+              </div>
+              <div class="match-trace-mini" title="末局物理位 [${lastT.bitsA}] vs [${lastT.bitsB}] · 丢弃(11) ${m.rejects} 次">
+                末局物理位 [${lastT.bitsA}]=${MOVES[lastT.a].name} vs [${lastT.bitsB}]=${MOVES[lastT.b].name} · 丢弃11:${m.rejects}
+              </div>
+            `;
+            frag.appendChild(card);
+          });
+        }
+        el.matchList.innerHTML = "";
+        el.matchList.appendChild(frag);
+      }
+
+      function renderChampionSummary() {
+        const champ = CHAR_BY_ID[state.championId];
+        el.championSummary.style.display = "flex";
+        el.championRoadTitle.textContent = `🏆 总冠军 ${champ.emoji} ${champ.name} 的 7 轮夺冠之路`;
+
+        const exp = state.totalThrows / 3;
+        const chi2 = state.throwCounts.reduce((acc, c) => acc + ((c - exp) ** 2) / exp, 0);
+        const pVal = chiSquarePValueDf2(chi2);
+        el.overallChiText.textContent = `整届 ${state.totalThrows} 次出拳（✊${state.throwCounts[0]} / ✌️${state.throwCounts[1]} / 🖐️${state.throwCounts[2]}）· 卡方 p = ${pVal.toFixed(2)}（${pVal >= 0.05 ? "分布均匀" : "短期波动"}）`;
+
+        el.championRoadList.innerHTML = "";
+        state.rounds.forEach((rd, idx) => {
+          const m = rd.matches.find(x => x.winnerId === champ.id);
+          if (!m) return;
+          const opp = CHAR_BY_ID[m.loserId];
+          const lastT = m.throws[m.throws.length - 1];
+          const champMove = m.aId === champ.id ? MOVES[lastT.a] : MOVES[lastT.b];
+          const oppMove = m.aId === champ.id ? MOVES[lastT.b] : MOVES[lastT.a];
+          const div = document.createElement("div");
+          div.className = "road-step";
+          div.innerHTML = `
+            <span class="road-round">${ROUND_NAMES[idx].full}</span>
+            <span>胜 ${opp.emoji} <strong>${opp.name}</strong>（${champMove.emoji} 克 ${oppMove.emoji}${m.ties > 0 ? ` · ${m.ties}平` : ""}）</span>
+          `;
+          el.championRoadList.appendChild(div);
+        });
+      }
+
+      // Execute the current round with live physical noise sampling
+      async function executeCurrentRound() {
+        if (state.busy || state.championId !== null) return false;
+        setBusy(true);
+
+        const roundIdx = state.currentRoundIdx;
+        const rInfo = ROUND_NAMES[roundIdx];
+        const totalMatches = state.survivors.length / 2;
+
+        el.runRoundBtn.disabled = true;
+        el.nextPreview.classList.add("hidden");
+        el.spotlightMsg.classList.remove("error");
+        el.spotlightMsg.textContent = `正在实时采集本地物理噪声进行「${rInfo.full}」对决...`;
+        el.progressWrap.classList.add("visible");
+        el.progressFill.style.width = "0%";
+        el.progressLabel.textContent = `进度：0 / ${totalMatches} 场`;
+
+        try {
+          const session = createEntropySession();
+          const matches = [];
+          const nextSurvivors = [];
+          const roundThrowCounts = [0, 0, 0];
+          let roundTies = 0;
+          let roundRejects = 0;
+          let roundBitsStart = state.totalBitsConsumed;
+          let longestTieMatch = null;
+          let playerMatch = null;
+
+          const yieldEvery = state.source === "jitter" ? 2 : 4;
+
+          for (let i = 0; i < totalMatches; i++) {
+            const idA = state.survivors[i * 2];
+            const idB = state.survivors[i * 2 + 1];
+            const res = await playTrueRandomMatch(session, idA, idB, i + 1);
+            if (res.error) {
+              state.autoRunning = false;
+              el.spotlightMsg.classList.add("error");
+              el.spotlightMsg.textContent = res.error;
+              el.spotlightTrace.textContent = "本轮未结算（严格模式拒绝降级伪随机，请修复物理源后重试）";
+              el.progressWrap.classList.remove("visible");
+              return false;
+            }
+
+            const m = res.match;
+            matches.push(m);
+            nextSurvivors.push(m.winnerId);
+            roundTies += m.ties;
+            roundRejects += m.rejects;
+            m.throws.forEach(t => {
+              roundThrowCounts[t.a]++;
+              roundThrowCounts[t.b]++;
+              state.throwCounts[t.a]++;
+              state.throwCounts[t.b]++;
+              state.totalThrows += 2;
+            });
+            state.totalTies += m.ties;
+
+            if (!longestTieMatch || m.ties > longestTieMatch.ties) {
+              longestTieMatch = m;
+            }
+            if (!state.longestTieMatch || m.ties > state.longestTieMatch.ties) {
+              state.longestTieMatch = m;
+            }
+            if (idA === state.selectedCharId || idB === state.selectedCharId) {
+              playerMatch = m;
+              if (m.loserId === state.selectedCharId) {
+                state.playerEliminatedRound = roundIdx;
+                state.playerEliminatedBy = m.winnerId;
+              }
+            }
+
+            if ((i + 1) % yieldEvery === 0 || i + 1 === totalMatches) {
+              const pct = Math.round(((i + 1) / totalMatches) * 100);
+              el.progressFill.style.width = `${pct}%`;
+              el.progressLabel.textContent = `进度：${i + 1} / ${totalMatches} 场 · 已消耗 ${state.totalBitsConsumed - roundBitsStart} bit`;
+              updateEntropyCounter();
+              await sleep(0);
+            }
+          }
+
+          const roundData = {
+            roundIdx,
+            matches,
+            survivorsAfter: nextSurvivors,
+            throwCounts: roundThrowCounts,
+            ties: roundTies,
+            rejects: roundRejects,
+            bitsUsed: state.totalBitsConsumed - roundBitsStart,
+            sourceLabel: session.label,
+            longestTieMatch,
+            playerMatch
+          };
+
+          state.rounds.push(roundData);
+          state.survivors = nextSurvivors;
+          state.viewingRoundIdx = roundIdx;
+          state.currentRoundIdx = roundIdx + 1;
+
+          if (nextSurvivors.length === 1) {
+            state.championId = nextSurvivors[0];
+            state.autoRunning = false;
+          }
+
+          updateEntropyCounter();
+          renderArenaHeader();
+          renderStepper();
+          renderPostRoundSpotlight(roundData);
+          renderSettlementView(roundIdx);
+
+          if (state.championId !== null) {
+            renderChampionSummary();
+          }
+          return true;
+        } finally {
+          setBusy(false);
+        }
+      }
+
+      async function toggleAutoRun() {
+        if (state.championId !== null) return;
+        if (state.autoRunning) {
+          state.autoRunning = false;
+          el.autoRunBtn.textContent = "自动逐轮打至冠军";
+          return;
+        }
+        if (state.busy) return;
+        state.autoRunning = true;
+        el.autoRunBtn.textContent = "停止自动推进";
+        while (state.autoRunning && state.championId === null && state.phase === "arena") {
+          const ok = await executeCurrentRound();
+          if (!ok || state.championId !== null || !state.autoRunning) break;
+          await sleep(650);
+        }
+        state.autoRunning = false;
+        if (state.championId === null) {
+          el.autoRunBtn.textContent = "自动逐轮打至冠军";
+          el.autoRunBtn.disabled = false;
+          el.runRoundBtn.disabled = false;
+        }
+      }
+
+      // ---------- UI Lock & Source Switching ----------
+      function setBusy(flag) {
+        state.busy = flag;
+        el.sourcePills.forEach(b => (b.disabled = flag));
+        el.randomPickBtn.disabled = flag;
+        el.shuffleBracketBtn.disabled = flag;
+        el.startTournamentBtn.disabled = flag || !state.selectedCharId;
+        el.rematchSameBtn.disabled = flag;
+        el.reselectBtn.disabled = flag;
+        if (flag) {
+          el.runRoundBtn.disabled = true;
+          if (!state.autoRunning) el.autoRunBtn.disabled = true;
+        } else if (state.championId === null) {
+          el.runRoundBtn.disabled = false;
+          el.autoRunBtn.disabled = false;
+        }
       }
 
       async function switchSource(newSource) {
+        if (state.busy) return;
         if (state.source === newSource && newSource !== "cam" && newSource !== "mic") return;
 
         if (state.source === "cam" && newSource !== "cam") stopCamera();
@@ -2792,49 +2938,38 @@
       }
 
       // ---------- Event Listeners ----------
-      el.drawBtn.addEventListener("click", () => handleDraw(1));
-      el.draw10Btn.addEventListener("click", () => handleDraw(10));
-      el.draw100Btn.addEventListener("click", () => handleDraw(100));
-      el.catalogBtn.addEventListener("click", openCatalog);
-      el.closeCatalogBtn.addEventListener("click", closeCatalog);
-      el.catalogModal.addEventListener("click", e => {
-        if (e.target === el.catalogModal) closeCatalog();
-      });
-      el.resetBtn.addEventListener("click", handleReset);
-
       el.sourcePills.forEach(pill => {
         pill.addEventListener("click", () => switchSource(pill.dataset.source));
       });
 
-      window.addEventListener("keydown", e => {
-        if (e.code === "Escape" && el.catalogModal.classList.contains("open")) {
-          closeCatalog();
-          return;
-        }
-        if (
-          e.code === "Space" &&
-          !el.catalogModal.classList.contains("open") &&
-          document.activeElement.tagName !== "BUTTON" &&
-          document.activeElement.tagName !== "SUMMARY"
-        ) {
-          e.preventDefault();
-          handleDraw(1);
-        }
+      el.rosterSearch.addEventListener("input", e => {
+        state.searchQuery = e.target.value;
+        renderRosterGrid();
       });
 
-      window.addEventListener("resize", () => drawFrequencyChart());
+      el.randomPickBtn.addEventListener("click", handleRandomPickCharacter);
+      el.shuffleBracketBtn.addEventListener("click", handleShuffleBracket);
+      el.startTournamentBtn.addEventListener("click", startNewTournament);
+      el.rematchSameBtn.addEventListener("click", startNewTournament);
+      el.reselectBtn.addEventListener("click", backToSelect);
+
+      el.runRoundBtn.addEventListener("click", () => {
+        if (state.autoRunning) return;
+        executeCurrentRound();
+      });
+      el.autoRunBtn.addEventListener("click", toggleAutoRun);
+
+      el.matchSearch.addEventListener("input", e => {
+        state.matchSearch = e.target.value;
+        const rd = state.rounds[state.viewingRoundIdx];
+        if (rd) renderMatchList(rd);
+      });
 
       // ---------- Init ----------
-      initTierGrid();
-      loadState();
-      if (state.history.length > 0) {
-        const lastFortune = FORTUNE_BY_ID[state.history[state.history.length - 1]];
-        renderFortuneStage(lastFortune, `已恢复上次统计记录（累计 ${state.total} 次本地真实物理抽签）`, false);
-      } else {
-        renderFortuneStage(null, "", false);
-      }
-      renderStats();
+      renderFactionPills();
+      renderRosterGrid();
       updateMonitorUI();
+      updateEntropyCounter();
     })();
   </script>
 </body>
